@@ -360,7 +360,7 @@ export default function Index() {
                         <div className={`mt-12 transition-all duration-500 delay-500 ${isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
                             <p className="text-muted text-sm mb-4">Get in touch</p>
                             <a href="mailto:moncadaneilchristian@gmail.com" className="text-lime text-xl block mb-2 font-bold">moncadaneilchristian@gmail.com</a>
-                            <span className="text-theme opacity-70 text-lg block mb-6 font-medium">(+63) 970 245 8106</span>
+                            <span className="text-theme opacity-70 text-lg block mb-6 font-medium">(+63) 985 791 1962</span>
                             <div className="flex items-center gap-4">
                                 <a href="https://facebook.com/NCFMoncada" className="w-12 h-12 rounded-full bg-theme/10 flex items-center justify-center text-theme hover:bg-lime hover:text-black transition-all duration-300">
                                     <Facebook size={20} />
