@@ -1,4 +1,5 @@
-import { Github, Facebook, Mail, Phone, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { Github, Facebook, Mail, Phone, ExternalLink, Sun, Moon, MapPin, GraduationCap, Code2 } from "lucide-react";
 import profileImg from "@/assets/profile-placeholder.jpg";
 import projectImg from "@/assets/project-placeholder.jpg";
 
@@ -45,6 +46,12 @@ const projects = [
   },
 ];
 
+const stats = [
+  { label: "Projects Built", value: "20+" },
+  { label: "Years of Experience", value: "3+" },
+  { label: "Technologies", value: "30+" },
+];
+
 function Marquee({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
   const doubled = [...items, ...items, ...items, ...items];
   return (
@@ -61,8 +68,11 @@ function Marquee({ items, reverse = false }: { items: string[]; reverse?: boolea
 }
 
 export default function Index() {
+  const [light, setLight] = useState(false);
+  const [badgeDismissed, setBadgeDismissed] = useState(false);
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className={`min-h-screen bg-background text-foreground transition-colors duration-300 ${light ? "light-mode" : ""}`}>
       {/* Navbar */}
       <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-6 py-3 rounded-full border border-border bg-[hsl(0,0%,6%)] backdrop-blur-md w-[90%] max-w-3xl">
         <a href="#" className="font-bold text-foreground tracking-tight">
@@ -74,9 +84,13 @@ export default function Index() {
           <a href="#projects" className="hover:text-foreground transition-colors">Projects</a>
           <a href="#contact" className="hover:text-foreground transition-colors">Contact</a>
         </div>
-        <a href="mailto:your@email.com" className="text-sm text-muted-foreground hover:text-foreground transition-colors hidden md:block">
-          your@email.com
-        </a>
+        <button
+          onClick={() => setLight(!light)}
+          className="p-2 rounded-full border border-border text-muted-foreground hover:text-green hover:border-green transition-all duration-200"
+          aria-label="Toggle theme"
+        >
+          {light ? <Moon size={14} /> : <Sun size={14} />}
+        </button>
       </nav>
 
       {/* Social sidebar */}
@@ -102,7 +116,7 @@ export default function Index() {
             </div>
             <div className="flex items-center gap-4">
               <span>& DESIGNER</span>
-              <span className="flex items-center gap-1 text-green text-[clamp(0.8rem,2vw,1.5rem)]">
+              <span className="flex items-center gap-1 text-[clamp(0.8rem,2vw,1.5rem)]">
                 <span className="inline-block w-3 h-3 rounded-full bg-green animate-pulse" />
                 <span className="text-muted-foreground">×</span>
                 <span className="inline-block w-3 h-3 rounded-full bg-foreground" />
@@ -124,27 +138,92 @@ export default function Index() {
       <Marquee items={techStack1} />
 
       {/* About */}
-      <section id="about" className="py-24 px-8 md:px-16 max-w-5xl mx-auto">
-        <h2 className="text-green font-mono text-lg mb-12">.about</h2>
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="relative">
-            <img
-              src={profileImg}
-              alt="Profile"
-              className="w-64 h-64 object-cover rounded-2xl border border-border grayscale hover:grayscale-0 transition-all duration-500"
-            />
-            <div className="absolute -bottom-3 -right-3 w-64 h-64 border border-border rounded-2xl -z-10" />
+      <section id="about" className="py-28 px-8 md:px-16 max-w-5xl mx-auto">
+        <h2 className="text-green font-mono text-lg mb-16">.about</h2>
+        <div className="grid md:grid-cols-2 gap-16 items-start">
+          {/* Left column — image + stats */}
+          <div className="flex flex-col gap-8">
+            <div className="relative w-fit">
+              {/* Decorative blobs */}
+              <div className="absolute -top-4 -left-4 w-32 h-32 rounded-full bg-green opacity-10 blur-2xl pointer-events-none" />
+              <div className="absolute -bottom-4 -right-4 w-24 h-24 rounded-full bg-green opacity-10 blur-2xl pointer-events-none" />
+              <img
+                src={profileImg}
+                alt="Profile"
+                className="w-72 h-80 object-cover rounded-3xl border border-border grayscale hover:grayscale-0 transition-all duration-700 relative z-10"
+              />
+              {/* Corner accent */}
+              <div className="absolute -bottom-2 -right-2 w-72 h-80 border border-green/30 rounded-3xl -z-0" />
+              {/* Available badge */}
+              <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 bg-background/80 backdrop-blur-sm border border-border rounded-full px-3 py-1.5">
+                <span className="w-2 h-2 rounded-full bg-green animate-pulse" />
+                <span className="text-xs text-muted-foreground font-medium">Available</span>
+              </div>
+            </div>
+
+            {/* Stats row */}
+            <div className="grid grid-cols-3 gap-3">
+              {stats.map((s) => (
+                <div key={s.label} className="bg-card border border-border rounded-2xl p-4 text-center hover:border-green/50 transition-colors">
+                  <p className="text-2xl font-black text-green leading-none">{s.value}</p>
+                  <p className="text-xs text-muted-foreground mt-1 leading-tight">{s.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="space-y-4 text-muted-foreground leading-relaxed">
-            <p>
-              Hi, I'm <span className="text-foreground font-semibold">Your Name</span>, a passionate full-stack developer focused on building performant, scalable applications across web, mobile, and backend systems.
+
+          {/* Right column — text */}
+          <div className="flex flex-col gap-6 pt-2">
+            <div>
+              <p className="text-xs font-mono text-green mb-2 tracking-widest uppercase">Hello, World!</p>
+              <h3 className="text-3xl font-black leading-tight">
+                I'm <span className="text-green">Your Name</span>,<br />
+                a Full-Stack Developer.
+              </h3>
+            </div>
+
+            <p className="text-muted-foreground leading-relaxed">
+              A passionate full-stack developer focused on building performant, scalable applications across web, mobile, and backend systems.
             </p>
-            <p>
-              I'm a versatile full-stack developer with expertise spanning multiple technology stacks. Creating responsive, modern web applications with React, Next.js, and TypeScript. Building cross-platform mobile apps with React Native/Expo and Flutter.
+            <p className="text-muted-foreground leading-relaxed">
+              I create responsive, modern web applications with React, Next.js, and TypeScript. I build cross-platform mobile apps with React Native/Expo and Flutter, and craft robust backend systems.
             </p>
-            <div className="pt-2 text-sm space-y-1">
-              <p><span className="text-foreground">Degree :</span> BS degree in Computer Science</p>
-              <p><span className="text-foreground">Location :</span> Your City, Country</p>
+
+            {/* Info list */}
+            <div className="space-y-3 pt-2">
+              <div className="flex items-center gap-3 text-sm">
+                <div className="w-8 h-8 rounded-full bg-green/10 border border-green/20 flex items-center justify-center flex-shrink-0">
+                  <GraduationCap size={14} className="text-green" />
+                </div>
+                <span className="text-muted-foreground">BS degree in <span className="text-foreground font-medium">Computer Science</span></span>
+              </div>
+              <div className="flex items-center gap-3 text-sm">
+                <div className="w-8 h-8 rounded-full bg-green/10 border border-green/20 flex items-center justify-center flex-shrink-0">
+                  <MapPin size={14} className="text-green" />
+                </div>
+                <span className="text-muted-foreground">Based in <span className="text-foreground font-medium">Your City, Country</span></span>
+              </div>
+              <div className="flex items-center gap-3 text-sm">
+                <div className="w-8 h-8 rounded-full bg-green/10 border border-green/20 flex items-center justify-center flex-shrink-0">
+                  <Code2 size={14} className="text-green" />
+                </div>
+                <span className="text-muted-foreground">Focused on <span className="text-foreground font-medium">Web, Mobile & Backend</span></span>
+              </div>
+            </div>
+
+            <div className="flex gap-3 pt-2">
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 bg-green text-background font-bold text-sm px-6 py-2.5 rounded-full hover:opacity-90 transition-opacity"
+              >
+                Hire Me
+              </a>
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 border border-border text-muted-foreground font-medium text-sm px-6 py-2.5 rounded-full hover:border-green hover:text-green transition-all"
+              >
+                View Work
+              </a>
             </div>
           </div>
         </div>
@@ -260,20 +339,27 @@ export default function Index() {
       </footer>
 
       {/* Available for hire badge */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-card border border-border rounded-full px-4 py-3 shadow-lg">
-        <img src={profileImg} alt="avatar" className="w-8 h-8 rounded-full object-cover" />
-        <div className="text-left">
-          <p className="text-xs font-semibold text-foreground">yourname is available for hire</p>
-          <p className="text-xs text-muted-foreground">Availability: Within the next few weeks</p>
+      {!badgeDismissed && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-card border border-border rounded-full px-4 py-3 shadow-lg">
+          <img src={profileImg} alt="avatar" className="w-8 h-8 rounded-full object-cover" />
+          <div className="text-left">
+            <p className="text-xs font-semibold text-foreground">yourname is available for hire</p>
+            <p className="text-xs text-muted-foreground">Availability: Within the next few weeks</p>
+          </div>
+          <a
+            href="#contact"
+            className="bg-green text-background text-xs font-bold px-4 py-1.5 rounded-full hover:opacity-90 transition-opacity"
+          >
+            Hire
+          </a>
+          <button
+            onClick={() => setBadgeDismissed(true)}
+            className="text-muted-foreground hover:text-foreground transition-colors text-lg leading-none"
+          >
+            ×
+          </button>
         </div>
-        <a
-          href="#contact"
-          className="bg-green text-background text-xs font-bold px-4 py-1.5 rounded-full hover:opacity-90 transition-opacity"
-        >
-          Hire
-        </a>
-        <button className="text-muted-foreground hover:text-foreground transition-colors text-lg leading-none">×</button>
-      </div>
+      )}
     </div>
   );
 }
