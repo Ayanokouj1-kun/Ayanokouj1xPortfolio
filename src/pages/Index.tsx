@@ -406,17 +406,6 @@ export default function Index() {
                                 <a href="#contact" className="bg-theme-invert text-theme-invert px-8 py-4 rounded-full font-bold hover:bg-lime hover:text-black transition-all hover:scale-105 active:scale-95 text-sm md:text-base uppercase tracking-widest">
                                     CONTACT ME
                                 </a>
-                                <div className="flex items-center gap-4 sm:hidden">
-                                    <a href="https://facebook.com/NCFMoncada" className="text-theme hover:text-lime transition-all hover:scale-110">
-                                        <Facebook size={20} />
-                                    </a>
-                                    <a href="https://github.com/Ayanokouj1-kun/Ayanokouj1x" className="text-theme hover:text-lime transition-all hover:scale-110">
-                                        <Github size={20} />
-                                    </a>
-                                    <a href="https://www.instagram.com/ncfm_011703" className="text-theme hover:text-lime transition-all hover:scale-110">
-                                        <Instagram size={20} />
-                                    </a>
-                                </div>
                             </div>
                         </div>
                     </div>
