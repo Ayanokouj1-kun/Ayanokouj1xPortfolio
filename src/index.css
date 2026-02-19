@@ -50,6 +50,30 @@
     --green-dim: 82 70% 40%;
     --nav-bg: 0 0% 6%;
   }
+
+  .light-mode {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 89%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 89%;
+    --popover-foreground: 0 0% 8%;
+    --primary: 82 70% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 84%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 0 0% 84%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 82 70% 35%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 76%;
+    --input: 0 0% 76%;
+    --ring: 82 70% 35%;
+    --green: 82 70% 35%;
+    --green-dim: 82 50% 28%;
+  }
 }
 
 @layer base {
