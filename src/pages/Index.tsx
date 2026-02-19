@@ -74,23 +74,38 @@ export default function Index() {
   return (
     <div className={`min-h-screen bg-background text-foreground transition-colors duration-300 ${light ? "light-mode" : ""}`}>
       {/* Navbar */}
-      <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-6 py-3 rounded-full border border-border bg-[hsl(0,0%,6%)] backdrop-blur-md w-[90%] max-w-3xl">
+      <nav
+        style={{
+          background: "hsl(var(--nav-bg))",
+          borderColor: "hsl(var(--nav-border))",
+        }}
+        className="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-6 py-3 rounded-full border backdrop-blur-md w-[90%] max-w-3xl transition-colors duration-300"
+      >
         <a href="#" className="font-bold text-foreground tracking-tight">
           <span className="text-green">.</span>yourname
         </a>
-        <div className="flex items-center gap-6 text-sm font-medium text-muted-foreground">
+        <div className="flex items-center gap-6 text-sm font-medium" style={{ color: "hsl(var(--nav-text))" }}>
           <a href="#about" className="hover:text-foreground transition-colors">About</a>
           <a href="#skills" className="hover:text-foreground transition-colors">Skills</a>
           <a href="#projects" className="hover:text-foreground transition-colors">Projects</a>
           <a href="#contact" className="hover:text-foreground transition-colors">Contact</a>
         </div>
-        <button
-          onClick={() => setLight(!light)}
-          className="p-2 rounded-full border border-border text-muted-foreground hover:text-green hover:border-green transition-all duration-200"
-          aria-label="Toggle theme"
-        >
-          {light ? <Moon size={14} /> : <Sun size={14} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <a
+            href="mailto:your@email.com"
+            className="text-sm font-medium hover:text-foreground transition-colors hidden md:block"
+            style={{ color: "hsl(var(--nav-text))" }}
+          >
+            your@email.com
+          </a>
+          <button
+            onClick={() => setLight(!light)}
+            className="p-2 rounded-full border border-border text-muted-foreground hover:text-green hover:border-green transition-all duration-200"
+            aria-label="Toggle theme"
+          >
+            {light ? <Moon size={14} /> : <Sun size={14} />}
+          </button>
+        </div>
       </nav>
 
       {/* Social sidebar */}
