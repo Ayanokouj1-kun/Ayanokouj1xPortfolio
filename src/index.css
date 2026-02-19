@@ -6,78 +6,76 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 96%;
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
 
     --card: 0 0% 7%;
-    --card-foreground: 0 0% 96%;
+    --card-foreground: 0 0% 98%;
 
     --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 96%;
+    --popover-foreground: 0 0% 98%;
 
     --primary: 82 100% 50%;
-    --primary-foreground: 0 0% 4%;
+    --primary-foreground: 0 0% 3%;
 
     --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 96%;
+    --secondary-foreground: 0 0% 98%;
 
     --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 55%;
+    --muted-foreground: 0 0% 50%;
 
     --accent: 82 100% 50%;
-    --accent-foreground: 0 0% 4%;
+    --accent-foreground: 0 0% 3%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 14%;
-    --input: 0 0% 14%;
+    --border: 0 0% 13%;
+    --input: 0 0% 13%;
     --ring: 82 100% 50%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 4%;
-    --sidebar-foreground: 0 0% 96%;
+    --sidebar-background: 0 0% 3%;
+    --sidebar-foreground: 0 0% 98%;
     --sidebar-primary: 82 100% 50%;
-    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-primary-foreground: 0 0% 3%;
     --sidebar-accent: 0 0% 10%;
-    --sidebar-accent-foreground: 0 0% 96%;
-    --sidebar-border: 0 0% 14%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 13%;
     --sidebar-ring: 82 100% 50%;
 
-    /* Custom */
+    /* Custom design tokens */
     --green: 82 100% 50%;
-    --green-dim: 82 70% 40%;
     --nav-bg: 0 0% 6%;
-    --nav-border: 0 0% 14%;
-    --nav-text: 0 0% 55%;
+    --nav-border: 0 0% 13%;
+    --nav-text: 0 0% 60%;
   }
 
   .light-mode {
     --background: 0 0% 96%;
-    --foreground: 0 0% 8%;
+    --foreground: 0 0% 5%;
     --card: 0 0% 89%;
-    --card-foreground: 0 0% 8%;
+    --card-foreground: 0 0% 5%;
     --popover: 0 0% 89%;
-    --popover-foreground: 0 0% 8%;
+    --popover-foreground: 0 0% 5%;
     --primary: 82 70% 35%;
     --primary-foreground: 0 0% 100%;
     --secondary: 0 0% 84%;
-    --secondary-foreground: 0 0% 8%;
+    --secondary-foreground: 0 0% 5%;
     --muted: 0 0% 84%;
-    --muted-foreground: 0 0% 40%;
+    --muted-foreground: 0 0% 38%;
     --accent: 82 70% 35%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 76%;
-    --input: 0 0% 76%;
+    --border: 0 0% 74%;
+    --input: 0 0% 74%;
     --ring: 82 70% 35%;
     --green: 82 70% 35%;
-    --green-dim: 82 50% 28%;
     --nav-bg: 0 0% 91%;
     --nav-border: 0 0% 74%;
-    --nav-text: 0 0% 35%;
+    --nav-text: 0 0% 30%;
   }
 }
 
