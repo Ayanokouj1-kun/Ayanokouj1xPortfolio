@@ -368,10 +368,10 @@ export default function Index() {
                                 <a href="https://github.com/Ayanokouj1-kun/Ayanokouj1x" className="w-12 h-12 rounded-full bg-theme/10 flex items-center justify-center text-theme hover:bg-lime hover:text-black transition-all duration-300">
                                     <Github size={20} />
                                 </a>
-                                <a href="https://instagram.com/" className="w-12 h-12 rounded-full bg-theme/10 flex items-center justify-center text-theme hover:bg-lime hover:text-black transition-all duration-300">
+                                <a href="https://www.instagram.com/ncfm_011703" className="w-12 h-12 rounded-full bg-theme/10 flex items-center justify-center text-theme hover:bg-lime hover:text-black transition-all duration-300">
                                     <Instagram size={20} />
                                 </a>
-                                <a href="https://discordapp.com" className="w-12 h-12 rounded-full bg-theme/10 flex items-center justify-center text-theme hover:bg-lime hover:text-black transition-all duration-300">
+                                <a href="https://discordapp.com/users/ayanokouj1nx" className="w-12 h-12 rounded-full bg-theme/10 flex items-center justify-center text-theme hover:bg-lime hover:text-black transition-all duration-300">
                                     <MessageSquare size={20} />
                                 </a>
                             </div>
@@ -413,7 +413,7 @@ export default function Index() {
                                     <a href="https://github.com/Ayanokouj1-kun/Ayanokouj1x" className="text-theme hover:text-lime transition-all hover:scale-110">
                                         <Github size={20} />
                                     </a>
-                                    <a href="https://instagram.com/" className="text-theme hover:text-lime transition-all hover:scale-110">
+                                    <a href="https://www.instagram.com/ncfm_011703" className="text-theme hover:text-lime transition-all hover:scale-110">
                                         <Instagram size={20} />
                                     </a>
                                 </div>
