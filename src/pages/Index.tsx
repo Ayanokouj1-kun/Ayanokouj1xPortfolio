@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X } from "lucide-react";
+import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X, Loader2 } from "lucide-react";
 import IOT01 from "../assets/projects/IOT01.mp4";
 import IOT02 from "../assets/projects/IOT02.mp4";
 import IOT03 from "../assets/projects/IOT03.mp4";
@@ -158,6 +158,49 @@ function Marquee({ items, reverse = false }: { items: string[]; reverse?: boolea
         </div>
     );
 }
+
+/* ─── COMPONENTS ────────────────────────────────────────────── */
+
+const MediaWrapper = ({ type = 'video', src, className, poster, onClick, controls = false }: {
+    type?: 'video' | 'image',
+    src: string,
+    className?: string,
+    poster?: string,
+    onClick?: () => void,
+    controls?: boolean
+}) => {
+    const [isLoading, setIsLoading] = useState(true);
+
+    return (
+        <div className={`relative h-full w-full overflow-hidden ${onClick ? 'cursor-pointer' : ''}`} onClick={onClick}>
+            {isLoading && (
+                <div className="absolute inset-0 flex items-center justify-center bg-theme/10 backdrop-blur-[2px] z-[5]">
+                    <Loader2 size={24} className="text-lime animate-spin opacity-40" />
+                </div>
+            )}
+            {type === 'video' ? (
+                <video
+                    src={src}
+                    poster={poster}
+                    autoPlay={!controls}
+                    muted={!controls}
+                    loop
+                    playsInline
+                    controls={controls}
+                    onLoadedData={() => setIsLoading(false)}
+                    className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-700`}
+                />
+            ) : (
+                <img
+                    src={src}
+                    alt=""
+                    onLoad={() => setIsLoading(false)}
+                    className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-700`}
+                />
+            )}
+        </div>
+    );
+};
 
 /* ─── MAIN ──────────────────────────────────────────────────── */
 
@@ -460,25 +503,14 @@ export default function Index() {
                         <div className="space-y-8">
                             {projects.map((project, i) => (
                                 <div key={i} className="flex flex-col md:flex-row items-center gap-6 py-8 border-b border-theme group">
-                                    <div
-                                        className={`w-full md:w-80 h-auto relative overflow-hidden rounded-lg flex-shrink-0 bg-card ${project.video ? 'cursor-pointer' : ''}`}
-                                        onClick={() => project.video && setActiveVideo(project.video)}
-                                    >
-                                        {project.video ? (
-                                            <>
-                                                <video
-                                                    src={project.video}
-                                                    poster={project.image}
-                                                    autoPlay
-                                                    muted
-                                                    loop
-                                                    playsInline
-                                                    className="w-full h-auto block transition-transform duration-500"
-                                                />
-                                            </>
-                                        ) : (
-                                            <img src={project.image} alt={project.title} className="w-full h-auto block transition-transform duration-500" />
-                                        )}
+                                    <div className="w-full md:w-80 h-auto flex-shrink-0 bg-card rounded-lg overflow-hidden">
+                                        <MediaWrapper
+                                            type={project.video ? 'video' : 'image'}
+                                            src={project.video || project.image}
+                                            poster={project.image}
+                                            className="w-full h-auto block group-hover:scale-105 transition-transform duration-500"
+                                            onClick={() => project.video && setActiveVideo(project.video)}
+                                        />
                                     </div>
                                     <div className="flex-1">
                                         <h3 className="text-2xl font-bold text-theme mb-4">{project.title}</h3>
@@ -524,12 +556,8 @@ export default function Index() {
                                         className="group relative aspect-square bg-card rounded-xl overflow-hidden border border-theme/10 cursor-pointer hover:border-lime/50 transition-all duration-500"
                                         onClick={() => setActiveVideo(iot.video)}
                                     >
-                                        <video
+                                        <MediaWrapper
                                             src={iot.video}
-                                            autoPlay
-                                            muted
-                                            loop
-                                            playsInline
                                             className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
@@ -592,12 +620,8 @@ export default function Index() {
                                     {/* Right: Large Video Preview */}
                                     <div className="flex-1 w-full lg:w-auto h-auto relative overflow-hidden rounded-2xl bg-black border border-theme/20 shadow-2xl cursor-pointer group"
                                         onClick={() => setActiveVideo(EMOTION_ROOM_VIDEO)}>
-                                        <video
+                                        <MediaWrapper
                                             src={EMOTION_ROOM_VIDEO}
-                                            autoPlay
-                                            muted
-                                            loop
-                                            playsInline
                                             className="w-full h-auto block opacity-80 group-hover:opacity-100 transition-opacity duration-500"
                                         />
                                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
@@ -723,11 +747,9 @@ export default function Index() {
                         >
                             <X size={24} />
                         </button>
-                        <video
+                        <MediaWrapper
                             src={activeVideo}
-                            autoPlay
-                            loop
-                            controls
+                            controls={true}
                             className="max-w-full max-h-[85vh] block mx-auto"
                         />
                     </div>
