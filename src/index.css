@@ -49,6 +49,8 @@
     --green: 82 100% 50%;
     --green-dim: 82 70% 40%;
     --nav-bg: 0 0% 6%;
+    --nav-border: 0 0% 14%;
+    --nav-text: 0 0% 55%;
   }
 
   .light-mode {
@@ -73,6 +75,9 @@
     --ring: 82 70% 35%;
     --green: 82 70% 35%;
     --green-dim: 82 50% 28%;
+    --nav-bg: 0 0% 91%;
+    --nav-border: 0 0% 74%;
+    --nav-text: 0 0% 35%;
   }
 }
 
