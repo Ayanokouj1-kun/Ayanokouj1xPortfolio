@@ -188,14 +188,14 @@ const MediaWrapper = ({ type = 'video', src, className, poster, onClick, control
                     playsInline
                     controls={controls}
                     onLoadedData={() => setIsLoading(false)}
-                    className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-700`}
+                    className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-200`}
                 />
             ) : (
                 <img
                     src={src}
                     alt=""
                     onLoad={() => setIsLoading(false)}
-                    className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-700`}
+                    className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-200`}
                 />
             )}
         </div>
@@ -253,21 +253,8 @@ export default function Index() {
         return () => window.removeEventListener("mousemove", handleMouseMove);
     }, []);
 
-    // Observer for reveal animations
-    useEffect(() => {
-        if (typeof IntersectionObserver === "undefined") return;
+    // No longer using scroll reveal animations as per user request for instant visibility
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("reveal-active");
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll(".reveal-on-scroll").forEach(el => observer.observe(el));
-        return () => observer.disconnect();
-    }, []);
 
     return (
         <div className="min-h-screen transition-colors duration-300 relative cursor-default">
@@ -409,16 +396,12 @@ export default function Index() {
                             </div>
                         </div>
                     </div>
-
-
-
-
                 </section>
 
                 <Marquee items={techStack1} />
 
                 {/* ── ABOUT SECTION ────────────────────────────────── */}
-                <section id="about" className="bg-theme py-24 transition-colors duration-300 reveal-on-scroll reveal-up px-6 overflow-hidden" style={{ contain: 'paint' }}>
+                <section id="about" className="bg-theme py-24 transition-colors duration-300 px-6 overflow-hidden" style={{ contain: 'paint' }}>
                     <div className="container mx-auto px-6">
                         <h2 className="text-5xl md:text-6xl font-black text-theme mb-12">
                             <span className="text-lime">.</span>about
@@ -463,7 +446,7 @@ export default function Index() {
                 </section>
 
                 {/* ── SKILLS SECTION ────────────────────────────────── */}
-                <section id="skills" className="bg-theme py-24 transition-colors duration-300 reveal-on-scroll reveal-up px-6 overflow-hidden" style={{ contain: 'paint' }}>
+                <section id="skills" className="bg-theme py-24 transition-colors duration-300 px-6 overflow-hidden" style={{ contain: 'paint' }}>
                     <div className="container mx-auto px-6">
                         <h2 className="text-5xl md:text-6xl font-black text-theme mb-12">
                             <span className="text-lime">.</span>skills
@@ -484,7 +467,7 @@ export default function Index() {
                 <Marquee items={techStack2} reverse />
 
                 {/* ── PROJECTS SECTION ──────────────────────────────── */}
-                <section id="projects" className="bg-theme py-24 transition-colors duration-300 reveal-on-scroll reveal-up px-6 overflow-hidden" style={{ contain: 'paint' }}>
+                <section id="projects" className="bg-theme py-24 transition-colors duration-300 px-6 overflow-hidden" style={{ contain: 'paint' }}>
                     <div className="container mx-auto px-6">
                         <h2 className="text-5xl md:text-6xl font-black text-theme mb-12">
                             <span className="text-lime">.</span>Projects
@@ -558,7 +541,7 @@ export default function Index() {
                             </div>
 
                             {/* ── EMOTION ROOM SPECIAL SECTION ─────────── */}
-                            <div className="mt-24 bg-card/30 rounded-3xl p-8 md:p-12 border border-theme/10 reveal-on-scroll reveal-up">
+                            <div className="mt-24 bg-card/30 rounded-3xl p-8 md:p-12 border border-theme/10">
                                 <div className="flex flex-col lg:flex-row gap-12 items-center">
                                     {/* Left: Downloads & Info */}
                                     <div className="flex-1 space-y-8">
@@ -626,7 +609,7 @@ export default function Index() {
                 </section>
 
                 {/* ── CONTACT SECTION ───────────────────────────────── */}
-                <section id="contact" className="bg-theme py-20 transition-colors duration-300 reveal-on-scroll reveal-up">
+                <section id="contact" className="bg-theme py-20 transition-colors duration-300">
                     <div className="container mx-auto px-6">
                         <div className="text-center mb-16">
                             <h2 className="text-6xl md:text-8xl lg:text-9xl font-black text-theme leading-tight">
