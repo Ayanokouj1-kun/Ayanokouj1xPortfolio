@@ -187,6 +187,9 @@ const MediaWrapper = ({ type = 'video', src, className, poster, onClick, control
                     loop
                     playsInline
                     controls={controls}
+                    controlsList="nodownload"
+                    disablePictureInPicture
+                    onContextMenu={(e) => e.preventDefault()}
                     onLoadedData={() => setIsLoading(false)}
                     className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-200`}
                 />
