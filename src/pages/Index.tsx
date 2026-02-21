@@ -303,7 +303,7 @@ export default function Index() {
                         <div className={`flex items-center justify-between px-4 md:px-6 py-3 rounded-2xl transition-all duration-300 ${scrolled ? "liquid-glass" : "bg-transparent"}`}>
                             <a href="/" className="text-theme text-lg md:text-xl font-bold group flex items-center gap-1 relative z-[60]">
                                 <span className="text-lime">.</span>
-                                <span className="group-hover:tracking-wider transition-all duration-300">ayanokouj1x</span>
+                                <span className="group-hover:tracking-wider transition-all duration-300">Ayanokouj1x</span>
                             </a>
 
                             <nav className="hidden md:flex items-center gap-1 bg-theme/10 rounded-full px-2 py-1">
@@ -431,7 +431,7 @@ export default function Index() {
                 <section id="about" className="bg-theme py-24 transition-colors duration-300 px-6 overflow-hidden" style={{ contain: 'paint' }}>
                     <div className="container mx-auto px-6">
                         <h2 className="text-5xl md:text-6xl font-black text-theme mb-12">
-                            <span className="text-lime">.</span>about
+                            <span className="text-lime">.</span>About
                         </h2>
                         <div className="flex flex-col lg:flex-row gap-12">
                             <div className="flex-shrink-0">
@@ -457,7 +457,7 @@ export default function Index() {
                             </div>
                             <div className="flex flex-col md:flex-row gap-8 text-muted text-lg leading-relaxed">
                                 <div className="flex-1">
-                                    <p>Hi<span className="text-lime">,</span> I'm <span className="text-theme italic">Ayanokouj1x</span>, 23 years old from <span className="text-theme font-bold">Philippines</span>. A passionate <span className="italic">full-stack developer</span> focused on building <span className="italic">performant, scalable applications</span> across web, mobile, and backend systems.</p>
+                                    <p>Hi<span className="text-lime">,</span> I'm <span className="text-theme italic">Neil Christian Moncada</span>, 23 years old from <span className="text-theme font-bold">Aklan Philippines</span>. A passionate <span className="italic">full-stack developer</span> focused on building <span className="italic">performant, scalable applications</span> across internet, blockchain, and complex systems.</p>
                                 </div>
                                 <div className="flex-1">
                                     <p className="justify">As a versatile full-stack developer, I work across multiple technology stacks to build responsive, modern website applications turning ideas into innovation through the power of the internet bringing the impossible to life through code.</p>
@@ -476,7 +476,7 @@ export default function Index() {
                 <section id="skills" className="bg-theme py-24 transition-colors duration-300 px-6 overflow-hidden" style={{ contain: 'paint' }}>
                     <div className="container mx-auto px-6">
                         <h2 className="text-5xl md:text-6xl font-black text-theme mb-12">
-                            <span className="text-lime">.</span>skills
+                            <span className="text-lime">.</span>Skills
                         </h2>
                         <div className="flex flex-wrap gap-3">
                             {skills.map((skill, i) => (
@@ -545,7 +545,7 @@ export default function Index() {
                                 <h2 className="text-4xl md:text-5xl font-black text-theme">
                                     IOT<span className="text-lime">.</span>Gallery
                                 </h2>
-                                <p className="text-muted mt-4 max-w-xl">A compilation of my Internet of Things projects.</p>
+                                <p className="text-muted mt-4 max-w-xl">A small compilation of my Internet of Things projects.</p>
                             </div>
 
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -711,7 +711,7 @@ export default function Index() {
                             <img src="ayanokouj1x.png" alt="ayanokouj1x" className="object-cover w-full h-full" />
                         </div>
                         <div className="text-theme flex-1 min-w-0">
-                            <p className="font-bold text-sm truncate">ayanokouj1x is available for hire</p>
+                            <p className="font-bold text-sm truncate">Ayanokouj1x is available for hire</p>
                             <p className="text-xs text-muted hidden sm:block">Availability: Within the next few weeks</p>
                         </div>
                         <a href="#contact" className="bg-lime text-black px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-semibold hover:opacity-90 transition-all hover:scale-105 flex-shrink-0">
