@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X, Loader2, Download, FileText, Code2, Construction, Rocket, Instagram } from "lucide-react";
+import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X, Loader2, Download, FileText, Code2, Construction, Rocket, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 import IOT01 from "../assets/projects/IOT01.mp4";
 import IOT02 from "../assets/projects/IOT02.mp4";
 import IOT03 from "../assets/projects/IOT03.mp4";
@@ -22,10 +22,27 @@ import POS_VIDEO from "../assets/projects/POSDEMO.mp4";
 import QUIZIO_VIDEO from "../assets/projects/QuizIODEMO.mp4";
 import HEARTCHAIN_IMG from "../assets/projects/heartchain.png";
 import ANONYSEUM_IMG from "../assets/projects/anonyseum.png";
+import SUPERNOVA_IMG from "../assets/projects/supernova.png";
+import PORTFOLIO_IMG from "../assets/projects/portfolio.png";
 
 import EMOTION_ROOM_PDF from "../assets/pdf/CT 103_Emotion Room - Environment Mood Detection and Smart Response System.pdf";
 import EMOTION_ROOM_CODE from "../assets/ino/EmotionRoomCODECT3.ino?url";
 
+import CANVA_01 from "../assets/canva/canva01.jpg";
+import CANVA_02 from "../assets/canva/canva02.jpg";
+import CANVA_03 from "../assets/canva/canva03.jpg";
+import CANVA_04 from "../assets/canva/canva04.jpg";
+import CANVA_05 from "../assets/canva/canva05.jpg";
+import CANVA_06 from "../assets/canva/canva06.jpg";
+import CANVA_07 from "../assets/canva/canva07.png";
+import CANVA_08 from "../assets/canva/canva08.png";
+
+import PS_01 from "../assets/photoshop/Photo_Manipulation01.jpg";
+import PS_02 from "../assets/photoshop/Photo_Manipulation02.jpg";
+import PS_03 from "../assets/photoshop/Photo_Manipulation03.jpg";
+import PS_04 from "../assets/photoshop/Photo_Manipulation04.jpg";
+import PS_05 from "../assets/photoshop/Photo_Manipulation05.png";
+import PS_06_PORTRAIT from "../assets/photoshop/Photo_Manipulation06_portrait.png";
 
 /* ─── CUSTOM ICONS ────────────────────────────────────────── */
 
@@ -58,6 +75,18 @@ const techStack2 = ["C++", "Flutter", "PostgreSQL", "MongoDB", "Docker", "Supaba
 
 const projects = [
     {
+        title: "Ayanokouj1 - Personal Portfolio",
+        tags: ["Vite", "ReactJS", "Typescript", "HTML", "Tailwind", "JavaScript", "Vercel"],
+        image: PORTFOLIO_IMG,
+        link: "https://ayanokouj1x.vercel.app",
+    },
+    {
+        title: "Supernova - Blackhole Simulation",
+        tags: ["Vite", "HTML", "CSS", "JavaScript", "Supabase", "Vercel"],
+        image: SUPERNOVA_IMG,
+        link: "https://supernova-murex.vercel.app",
+    },
+    {
         title: "HeartChain - Virtual LoveLetter",
         tags: ["Vite", "Typescript", "React", "Shadcn-ui", "Tailwind", "API", "Vercel"],
         image: HEARTCHAIN_IMG,
@@ -71,7 +100,7 @@ const projects = [
     },
     {
         title: `BAT: A Blockchain-Powered Anti-Counterfeit Product Tracking System Using the ECDSA Cryptographic Algorithm`,
-        tags: ["HTML", "CSS", "PHP", "MySQL", "Blockchain Technology", "Javascript", "Cryptography", "Smart Contract"],
+        tags: ["HTML", "CSS", "PHP", "MySQL", "Blockchain Technology", "Javascript", "Cryptography", "Metamask", "Smart Contract"],
         image: "placeholder.svg",
         video: BAT_VIDEO,
     },
@@ -156,6 +185,24 @@ const iotProjects = [
     { id: 3, video: IOT04, title: "IOT System 4", tags: ["IOT", "Hardware", "ESP32"] },
 ];
 
+const artWorks = [
+    { id: 1, type: 'image', src: PS_01, title: "Photo Manipulation", tags: ["Photoshop", "Editing"] },
+    { id: 2, type: 'image', src: PS_02, title: "Photo Manipulation", tags: ["Photoshop", "Editing"] },
+    { id: 3, type: 'image', src: PS_03, title: "Photo Manipulation", tags: ["Photoshop", "Editing"] },
+    { id: 4, type: 'image', src: PS_04, title: "Photo Manipulation", tags: ["Photoshop", "Editing"] },
+    { id: 5, type: 'image', src: PS_05, title: "Photo Manipulation", tags: ["Photoshop", "Editing"] },
+    { id: 6, type: 'image', src: PS_06_PORTRAIT, title: "Portrait Concept", tags: ["Photoshop", "Portrait"] },
+    {
+        id: 7,
+        type: 'carousel',
+        images: [CANVA_01, CANVA_02, CANVA_03, CANVA_04, CANVA_05, CANVA_06],
+        title: "Layout Design Series",
+        tags: ["Canva", "Layout"]
+    },
+    { id: 8, type: 'image', src: CANVA_07, title: "Layout Design", tags: ["Canva", "Layout"] },
+    { id: 9, type: 'image', src: CANVA_08, title: "Layout Design", tags: ["Canva", "Layout"] },
+];
+
 const skills = [
     "C++", "Java", "JavaScript", "TypeScript", "Go", "Python", "PHP", "Swift", "Dart",
     "React", "Next.js", "Angular", "Vue.js", "TailwindCSS", "React Native", "Flutter",
@@ -229,6 +276,59 @@ const MediaWrapper = ({ type = 'video', src, className, poster, onClick, control
     );
 };
 
+const CarouselArtwork = ({ art, onImageClick }: { art: any, onImageClick: (src: string) => void }) => {
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    const handlePrev = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        setCurrentIndex((prev) => (prev === 0 ? art.images.length - 1 : prev - 1));
+    };
+
+    const handleNext = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        setCurrentIndex((prev) => (prev === art.images.length - 1 ? 0 : prev + 1));
+    };
+
+    return (
+        <div
+            className="group relative bg-card rounded-xl overflow-hidden border border-theme/10 cursor-pointer hover:border-lime/50 transition-all duration-500 break-inside-avoid"
+            onClick={() => onImageClick(art.images[currentIndex])}
+        >
+            <MediaWrapper
+                type="image"
+                src={art.images[currentIndex]}
+                className="w-full h-auto object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+            />
+
+            {/* Navigation Arrows */}
+            <button
+                onClick={handlePrev}
+                className="absolute left-2 top-1/2 -translate-y-1/2 p-1 md:p-2 rounded-full bg-black/50 text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime hover:text-black z-20"
+            >
+                <ChevronLeft size={20} />
+            </button>
+            <button
+                onClick={handleNext}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 md:p-2 rounded-full bg-black/50 text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime hover:text-black z-20"
+            >
+                <ChevronRight size={20} />
+            </button>
+
+            {/* Pagination Dots */}
+            <div className="absolute top-4 right-4 flex gap-1 z-20 opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-md">
+                {art.images.map((_: any, i: number) => (
+                    <div key={i} className={`w-1.5 h-1.5 rounded-full transition-colors ${i === currentIndex ? 'bg-lime' : 'bg-white/50'}`} />
+                ))}
+            </div>
+
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 pointer-events-none z-10">
+                <span className="text-white font-bold text-xs uppercase tracking-tighter">{art.title}</span>
+                <p className="text-lime text-[10px] font-medium">{art.tags.join(" • ")}</p>
+            </div>
+        </div>
+    );
+};
+
 /* ─── MAIN ──────────────────────────────────────────────────── */
 
 export default function Index() {
@@ -237,6 +337,7 @@ export default function Index() {
     const [scrolled, setScrolled] = useState(false);
     const [badgeDismissed, setBadgeDismissed] = useState(false);
     const [activeVideo, setActiveVideo] = useState<string | null>(null);
+    const [activeImage, setActiveImage] = useState<string | null>(null);
     const [showDevPopup, setShowDevPopup] = useState(false);
     const [phTime, setPhTime] = useState("");
 
@@ -632,6 +733,42 @@ export default function Index() {
                                 </div>
                             </div>
                         </div>
+
+                        {/* ── ARTWORKS / PHOTOSHOP & CANVA GALLERY ────── */}
+                        <div className="mt-32">
+                            <div className="mb-12">
+                                <h2 className="text-4xl md:text-5xl font-black text-theme">
+                                    ArtWorks<span className="text-lime">.</span>Gallery
+                                </h2>
+                                <p className="text-muted mt-4 max-w-xl">A collection of my Photoshop edits, manipulations, and Canva layouts.</p>
+                            </div>
+
+                            <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+                                {artWorks.map((art: any) => {
+                                    if (art.type === 'carousel') {
+                                        return <CarouselArtwork key={art.id} art={art} onImageClick={setActiveImage} />;
+                                    }
+                                    return (
+                                        <div
+                                            key={art.id}
+                                            className="group relative bg-card rounded-xl overflow-hidden border border-theme/10 cursor-pointer hover:border-lime/50 transition-all duration-500 break-inside-avoid"
+                                            onClick={() => setActiveImage(art.src)}
+                                        >
+                                            <MediaWrapper
+                                                type="image"
+                                                src={art.src}
+                                                className="w-full h-auto object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                                                <span className="text-white font-bold text-xs uppercase tracking-tighter">{art.title}</span>
+                                                <p className="text-lime text-[10px] font-medium">{art.tags.join(" • ")}</p>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
                     </div>
                 </section>
 
@@ -750,6 +887,32 @@ export default function Index() {
                             src={activeVideo}
                             controls={true}
                             className="max-w-full max-h-[85vh] block mx-auto"
+                        />
+                    </div>
+                </div>
+            )}
+
+            {/* ── IMAGE MODAL ───────────────────────────────────── */}
+            {activeImage && (
+                <div
+                    className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 animate-in fade-in duration-300"
+                    onClick={() => setActiveImage(null)}
+                >
+                    <div className="absolute inset-0 bg-black/90 backdrop-blur-xl"></div>
+                    <div
+                        className="relative max-w-[95vw] max-h-[95vh] rounded-2xl overflow-hidden shadow-2xl border border-white/10"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <button
+                            onClick={() => setActiveImage(null)}
+                            className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/50 text-white hover:bg-white hover:text-black transition-all"
+                        >
+                            <X size={24} />
+                        </button>
+                        <img
+                            src={activeImage}
+                            alt="Expanded content"
+                            className="max-w-full max-h-[95vh] object-contain block mx-auto"
                         />
                     </div>
                 </div>
