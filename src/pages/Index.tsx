@@ -76,10 +76,9 @@ const techStack2 = ["C++", "Flutter", "PostgreSQL", "MongoDB", "Docker", "Supaba
 
 const projects = [
     {
-        title: "Ayanokouj1 - Personal Portfolio",
+        title: "Ayanokouj1x - My Personal Portfolio",
         tags: ["Vite", "ReactJS", "Typescript", "HTML", "Tailwind", "JavaScript", "Vercel"],
-        image: PORTFOLIO_IMG,
-        link: "https://ayanokouj1x.vercel.app",
+        image: PORTFOLIO_IMG
     },
     {
         title: "BHaws Management System",
