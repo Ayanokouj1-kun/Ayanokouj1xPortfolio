@@ -23,6 +23,7 @@ import QUIZIO_VIDEO from "../assets/projects/QuizIODEMO.mp4";
 import HEARTCHAIN_IMG from "../assets/projects/heartchain.png";
 import ANONYSEUM_IMG from "../assets/projects/anonyseum.png";
 import SUPERNOVA_IMG from "../assets/projects/supernova.png";
+import BHAWS_IMG from "../assets/projects/bhaws.png";
 import PORTFOLIO_IMG from "../assets/projects/portfolio.png";
 
 import EMOTION_ROOM_PDF from "../assets/pdf/CT 103_Emotion Room - Environment Mood Detection and Smart Response System.pdf";
@@ -79,6 +80,12 @@ const projects = [
         tags: ["Vite", "ReactJS", "Typescript", "HTML", "Tailwind", "JavaScript", "Vercel"],
         image: PORTFOLIO_IMG,
         link: "https://ayanokouj1x.vercel.app",
+    },
+    {
+        title: "BHaws Management System",
+        tags: ["Vite", "Typescript", "Tailwind", "HTML", "CSS", "JavaScript", "Supabase", "Vercel"],
+        image: BHAWS_IMG,
+        link: "https://bhaws.vercel.app",
     },
     {
         title: "Supernova - Blackhole Simulation",
