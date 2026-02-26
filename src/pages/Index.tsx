@@ -20,10 +20,10 @@ import CRUD_VIDEO from "../assets/projects/CRUDDEMO.mp4";
 import JKSHOP_VIDEO from "../assets/projects/JKShopDEMO.mp4";
 import POS_VIDEO from "../assets/projects/POSDEMO.mp4";
 import QUIZIO_VIDEO from "../assets/projects/QuizIODEMO.mp4";
-import HEARTCHAIN_IMG from "../assets/projects/heartchain.png";
-import ANONYSEUM_IMG from "../assets/projects/anonyseum.png";
-import SUPERNOVA_IMG from "../assets/projects/supernova.png";
-import BHAWS_IMG from "../assets/projects/bhaws.png";
+import HEARTCHAIN_VIDEO from "../assets/projects/heartchainDEMO.mp4";
+import ANONYSEUM_VIDEO from "../assets/projects/anonyseumDEMO.mp4";
+import SUPERNOVA_VIDEO from "../assets/projects/supernovaDEMO.mp4";
+import BHAWS_VIDEO from "../assets/projects/bhawsDEMO.mp4";
 import PORTFOLIO_IMG from "../assets/projects/portfolio.png";
 
 import EMOTION_ROOM_PDF from "../assets/pdf/CT 103_Emotion Room - Environment Mood Detection and Smart Response System.pdf";
@@ -84,25 +84,29 @@ const projects = [
     {
         title: "BHaws Management System",
         tags: ["Vite", "Typescript", "Tailwind", "HTML", "CSS", "JavaScript", "Supabase", "Vercel"],
-        image: BHAWS_IMG,
+        image: "placeholder.svg",
+        video: BHAWS_VIDEO,
         link: "https://bhaws.vercel.app",
     },
     {
         title: "Supernova - Blackhole Simulation",
         tags: ["Vite", "HTML", "CSS", "JavaScript", "Supabase", "Vercel"],
-        image: SUPERNOVA_IMG,
+        image: "placeholder.svg",
+        video: SUPERNOVA_VIDEO,
         link: "https://supernova-murex.vercel.app",
     },
     {
         title: "HeartChain - Virtual LoveLetter",
         tags: ["Vite", "Typescript", "React", "Shadcn-ui", "Tailwind", "API", "Vercel"],
-        image: HEARTCHAIN_IMG,
+        image: "placeholder.svg",
+        video: HEARTCHAIN_VIDEO,
         link: "https://heartchain-gamma.vercel.app",
     },
     {
         title: "AnonySeum - Anonymous Museum",
         tags: ["Vite", "Typescript", "React", "Shadcn-ui", "Tailwind", "Supabase", "Vercel"],
-        image: ANONYSEUM_IMG,
+        image: "placeholder.svg",
+        video: ANONYSEUM_VIDEO,
         link: "https://anonyseum.vercel.app/",
     },
     {
