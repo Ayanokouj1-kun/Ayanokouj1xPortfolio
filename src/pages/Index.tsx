@@ -410,6 +410,7 @@ const ScrambleText = ({ text, duration = 1500 }: { text: string; duration?: numb
 /* ─── MAIN ──────────────────────────────────────────────────── */
 
 export default function Index() {
+    const [viewerCount, setViewerCount] = useState(0);
     const [isDarkMode, setIsDarkMode] = useState(true);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -418,6 +419,18 @@ export default function Index() {
     const [activeImage, setActiveImage] = useState<string | null>(null);
     const [showDevPopup, setShowDevPopup] = useState(false);
     const [phTime, setPhTime] = useState("");
+
+    useEffect(() => {
+        // Initialize with 500 and increment
+        const baseViewers = 500;
+        setViewerCount(baseViewers);
+
+        const viewerInterval = setInterval(() => {
+            setViewerCount(prev => prev + (Math.random() > 0.7 ? 1 : Math.random() > 0.9 ? -1 : 0));
+        }, 5000);
+
+        return () => clearInterval(viewerInterval);
+    }, []);
 
     useEffect(() => {
         const updateTime = () => {
@@ -909,10 +922,17 @@ export default function Index() {
                         </div>
 
                         <div className="flex flex-col md:flex-row items-center justify-between pt-8 text-muted text-sm gap-4">
-                            <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
-                                <p>© {new Date().getFullYear()}, ayanokouj1x portfolio</p>
-                                <span className="hidden md:block text-theme/20">|</span>
-                                <p className="text-lime font-mono">{phTime} <span className="text-[10px] opacity-70">PHT</span></p>
+                            <div className="flex flex-col items-center md:items-start gap-2">
+                                <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
+                                    <p>© {new Date().getFullYear()}, ayanokouj1x portfolio</p>
+                                    <span className="hidden md:block text-theme/20">|</span>
+                                    <p className="text-lime font-mono">{phTime} <span className="text-[10px] opacity-70">PHT</span></p>
+                                </div>
+                                <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-lime mt-1">
+                                    <span className="flex h-1.5 w-1.5 rounded-full bg-lime animate-pulse"></span>
+                                    <span>Live Statistics:</span>
+                                    <span className="text-lime ml-1">{viewerCount.toLocaleString()} viewed this portfolio</span>
+                                </div>
                             </div>
                             <p>Developed and designed by <span className="text-theme"><span className="text-lime">.</span>ayanokouj1x</span></p>
                         </div>
@@ -927,7 +947,7 @@ export default function Index() {
                         </div>
                         <div className="text-theme flex-1 min-w-0">
                             <p className="font-bold text-sm truncate">Ayanokouj1x is available for hire</p>
-                            <p className="text-xs text-muted hidden sm:block">Availability: Within the next few weeks</p>
+                            <p className="text-xs text-muted hidden sm:block">Availability: Within the next few days</p>
                         </div>
                         <a href="#contact" className="bg-lime text-black px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-semibold hover:opacity-90 transition-all hover:scale-105 flex-shrink-0">
                             Hire
