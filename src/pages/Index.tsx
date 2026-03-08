@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X, Loader2, Download, FileText, Code2, Construction, Rocket, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 import IOT01 from "../assets/projects/IOT01.mp4";
 import IOT02 from "../assets/projects/IOT02.mp4";
@@ -339,6 +339,74 @@ const CarouselArtwork = ({ art, onImageClick }: { art: any, onImageClick: (src: 
     );
 };
 
+
+const ScrambleText = ({ text, duration = 1500 }: { text: string; duration?: number }) => {
+    const [displayText, setDisplayText] = useState(text);
+    const chars = "abcdefghijklmnopqrstuvwxyz";
+    const [isAnimating, setIsAnimating] = useState(false);
+    const frameRef = useRef<number>(0);
+
+    const scramble = () => {
+        if (isAnimating) return;
+        setIsAnimating(true);
+
+        const startTime = Date.now();
+
+        const update = () => {
+            const now = Date.now();
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            // Stay scrambled for 60% of the duration, then reveal linearly
+            const revealStart = 0.6;
+            let revealedIndices = 0;
+            if (progress > revealStart) {
+                const revealProgress = (progress - revealStart) / (1 - revealStart);
+                revealedIndices = Math.floor(revealProgress * text.length);
+            }
+
+            const result = text.split("").map((char, index) => {
+                if (char === " ") return " ";
+                if (index < revealedIndices || progress === 1) {
+                    return text[index];
+                }
+                return chars[Math.floor(Math.random() * chars.length)];
+            }).join("");
+
+            setDisplayText(result);
+
+            if (progress < 1) {
+                frameRef.current = requestAnimationFrame(update);
+            } else {
+                setIsAnimating(false);
+            }
+        };
+
+        frameRef.current = requestAnimationFrame(update);
+    };
+
+    const reset = () => {
+        cancelAnimationFrame(frameRef.current);
+        setDisplayText(text);
+        setIsAnimating(false);
+    };
+
+    useEffect(() => {
+        return () => cancelAnimationFrame(frameRef.current);
+    }, []);
+
+    return (
+        <span
+            onMouseEnter={scramble}
+            onMouseLeave={reset}
+            className="relative inline-block cursor-pointer"
+        >
+            <span className="invisible whitespace-pre">{text}</span>
+            <span className="absolute inset-0 whitespace-pre">{displayText}</span>
+        </span>
+    );
+};
+
 /* ─── MAIN ──────────────────────────────────────────────────── */
 
 export default function Index() {
@@ -424,7 +492,7 @@ export default function Index() {
                                         href={`#${link}`}
                                         className="relative px-5 py-2 text-[11px] font-black uppercase tracking-[0.2em] rounded-full transition-all duration-300 text-muted hover:text-theme hover:bg-theme/10 active:scale-95"
                                     >
-                                        {link}
+                                        <ScrambleText text={link} duration={1500} />
                                     </a>
                                 ))}
                             </nav>
@@ -476,7 +544,7 @@ export default function Index() {
                                 >
                                     <div className="flex items-center py-4 border-b border-theme/10 group">
                                         <span className="text-4xl font-black transition-all duration-500 text-theme group-hover:text-lime group-hover:translate-x-6">
-                                            {item.label}
+                                            <ScrambleText text={item.label} duration={1500} />
                                         </span>
                                     </div>
                                 </a>
