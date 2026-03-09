@@ -340,6 +340,94 @@ const CarouselArtwork = ({ art, onImageClick }: { art: any, onImageClick: (src: 
 };
 
 
+const GlitchText = ({ text }: { text: string }) => {
+    const [isGlitching, setIsGlitching] = useState(false);
+    const intervalRef = useRef<number>(0);
+    const [offsets, setOffsets] = useState<{ x: number; y: number; opacity: number }[]>(
+        text.split('').map(() => ({ x: 0, y: 0, opacity: 1 }))
+    );
+    const [clipPaths, setClipPaths] = useState<string[]>([]);
+
+    const startGlitch = () => {
+        setIsGlitching(true);
+
+        intervalRef.current = window.setInterval(() => {
+            // Subtle jitter
+            setOffsets(
+                text.split('').map(() => ({
+                    x: (Math.random() - 0.5) * 3,
+                    y: (Math.random() - 0.5) * 1,
+                    opacity: Math.random() > 0.08 ? 1 : 0.8,
+                }))
+            );
+
+            // chaotic clip-path slices
+            const sliceCount = 3 + Math.floor(Math.random() * 4);
+            const newClips: string[] = [];
+            for (let s = 0; s < sliceCount; s++) {
+                const y1 = Math.random() * 100;
+                const h = 2 + Math.random() * 15;
+                newClips.push(`polygon(0% ${y1}%, 100% ${y1}%, 100% ${y1 + h}%, 0% ${y1 + h}%)`);
+            }
+            setClipPaths(newClips);
+        }, 65);
+    };
+
+    const stopGlitch = () => {
+        clearInterval(intervalRef.current);
+        setIsGlitching(false);
+        setOffsets(text.split('').map(() => ({ x: 0, y: 0, opacity: 1 })));
+        setClipPaths([]);
+    };
+
+    useEffect(() => {
+        return () => clearInterval(intervalRef.current);
+    }, []);
+
+    return (
+        <span
+            onMouseEnter={startGlitch}
+            onMouseLeave={stopGlitch}
+            className="glitch-text-wrapper"
+            data-text={text}
+        >
+            {/* Base layer - jittering characters */}
+            <span className="glitch-text-base">
+                {text.split('').map((char, i) => (
+                    <span
+                        key={i}
+                        className="glitch-char"
+                        style={{
+                            transform: `translate(${offsets[i]?.x || 0}px, ${offsets[i]?.y || 0}px)`,
+                            opacity: offsets[i]?.opacity ?? 1,
+                            transition: isGlitching ? 'none' : 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s'
+                        }}
+                    >
+                        {char === " " ? "\u00A0" : char}
+                    </span>
+                ))}
+            </span>
+
+            {/* RGB layers */}
+            {['magenta', 'cyan', 'lime'].map((color) => (
+                <span
+                    key={color}
+                    className={`glitch-layer glitch-layer-${color} ${isGlitching ? 'active' : ''}`}
+                    aria-hidden="true"
+                >
+                    {clipPaths.map((clip, i) => (
+                        <span key={i} className="glitch-slice" style={{ clipPath: clip }}>
+                            {text}
+                        </span>
+                    ))}
+                </span>
+            ))}
+
+            {isGlitching && <span className="glitch-scanlines" aria-hidden="true"></span>}
+        </span>
+    );
+};
+
 const ScrambleText = ({ text, duration = 1500 }: { text: string; duration?: number }) => {
     const [displayText, setDisplayText] = useState(text);
     const chars = "abcdefghijklmnopqrstuvwxyz";
@@ -421,15 +509,31 @@ export default function Index() {
     const [phTime, setPhTime] = useState("");
 
     useEffect(() => {
-        // Initialize with 500 and increment
-        const baseViewers = 500;
-        setViewerCount(baseViewers);
+        const fetchViews = async () => {
+            try {
+                // Using counterapi.dev - a free, persistent counter API
+                // On mount, we hit the 'up' endpoint to increment the global count
+                const response = await fetch('https://api.counterapi.dev/v1/ayanokouj1x/portfolio/up');
+                const data = await response.json();
 
-        const viewerInterval = setInterval(() => {
-            setViewerCount(prev => prev + (Math.random() > 0.7 ? 1 : Math.random() > 0.9 ? -1 : 0));
-        }, 5000);
+                // Add an offset (500) to keep the 'established' look from before
+                const totalViews = (data.count || 0) + 500;
+                setViewerCount(totalViews);
+            } catch (error) {
+                console.error("Failed to fetch view count:", error);
+                // Fallback to simulated logic if API is down
+                setViewerCount(500);
+            }
+        };
 
-        return () => clearInterval(viewerInterval);
+        fetchViews();
+
+        // Optional: keep a slight random 'jitter' to make it feel 'live'
+        const liveInterval = setInterval(() => {
+            setViewerCount(prev => prev + (Math.random() > 0.8 ? 1 : 0));
+        }, 10000);
+
+        return () => clearInterval(liveInterval);
     }, []);
 
     useEffect(() => {
@@ -493,9 +597,9 @@ export default function Index() {
                 <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 p-4 ${scrolled ? "translate-y-0" : ""}`}>
                     <div className="container mx-auto">
                         <div className={`flex items-center justify-between px-4 md:px-6 py-3 rounded-2xl transition-all duration-300 ${scrolled ? "liquid-glass" : "bg-transparent"}`}>
-                            <a href="/" className="text-theme text-lg md:text-xl font-bold group flex items-center gap-1 relative z-[60]">
+                            <a href="/" className="text-theme text-lg md:text-xl font-bold flex items-center gap-1 relative z-[60]">
                                 <span className="text-lime">.</span>
-                                <span className="group-hover:tracking-wider transition-all duration-300">Ayanokouj1x</span>
+                                <GlitchText text="Ayanokouj1x" />
                             </a>
 
                             <nav className="hidden md:flex items-center gap-1 bg-theme/10 rounded-full px-2 py-1">
