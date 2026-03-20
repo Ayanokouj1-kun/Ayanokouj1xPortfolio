@@ -1,32 +1,33 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X, Loader2, Download, FileText, Code2, Construction, Rocket, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
-import IOT01 from "../assets/projects/IOT01.mp4";
-import IOT02 from "../assets/projects/IOT02.mp4";
-import IOT03 from "../assets/projects/IOT03.mp4";
-import IOT04 from "../assets/projects/IOT04.mp4";
-import EMOTION_ROOM_VIDEO from "../assets/projects/emotionroomDEMO.mp4";
+// ── Videos served from /public/videos (not bundled by Vite) ──────────────────
+const IOT01              = "/videos/IOT01.mp4";
+const IOT02              = "/videos/IOT02.mp4";
+const IOT03              = "/videos/IOT03.mp4";
+const IOT04              = "/videos/IOT04.mp4";
+const EMOTION_ROOM_VIDEO = "/videos/emotionroomDEMO.mp4";
+const BAT_VIDEO          = "/videos/BatSystemDEMO.mp4";
+const DICT_VIDEO         = "/videos/DICTSystemDEMO.mp4";
+const SDA_VIDEO          = "/videos/SDAWebDEMO.mp4";
+const SCHOOL_FIGHTER_VIDEO = "/videos/SchoolFighterDEMO.mp4";
+const BOOKHAVEN_VIDEO    = "/videos/BookHavenDEMO.mp4";
+const MABS_GPT_VIDEO     = "/videos/MabsGPTDEMO.mp4";
+const ANIME_DB_VIDEO     = "/videos/AnimeDBDEMO.mp4";
+const SPOTIFY_DB_VIDEO   = "/videos/SpotifyDBScrapeDEMO.mp4";
+const M2N2_VIDEO         = "/videos/M2N2DEMO.mp4";
+const CRUD_VIDEO         = "/videos/CRUDDEMO.mp4";
+const JKSHOP_VIDEO       = "/videos/JKShopDEMO.mp4";
+const POS_VIDEO          = "/videos/POSDEMO.mp4";
+const QUIZIO_VIDEO       = "/videos/QuizIODEMO.mp4";
+const HEARTCHAIN_VIDEO   = "/videos/heartchainDEMO.mp4";
+const ANONYSEUM_VIDEO    = "/videos/anonyseumDEMO.mp4";
+const SUPERNOVA_VIDEO    = "/videos/supernovaDEMO.mp4";
+const BHAWS_VIDEO        = "/videos/bhawsDEMO.mp4";
 
-// Project Videos & Images
-import BAT_VIDEO from "../assets/projects/BATSystemDEMO.mp4";
-import DICT_VIDEO from "../assets/projects/DICTSystemDEMO.mp4";
-import SDA_VIDEO from "../assets/projects/SDAWebDEMO.mp4";
-import SCHOOL_FIGHTER_VIDEO from "../assets/projects/SchoolFighterDEMO.mp4";
-import BOOKHAVEN_VIDEO from "../assets/projects/BookHavenDEMO.mp4";
-import MABS_GPT_VIDEO from "../assets/projects/MabsGPTDEMO.mp4";
-import ANIME_DB_VIDEO from "../assets/projects/AnimeDBDEMO.mp4";
-import SPOTIFY_DB_VIDEO from "../assets/projects/SpotifyDBScrapeDEMO.mp4";
-import M2N2_VIDEO from "../assets/projects/M2N2DEMO.mp4";
-import CRUD_VIDEO from "../assets/projects/CRUDDEMO.mp4";
-import JKSHOP_VIDEO from "../assets/projects/JKShopDEMO.mp4";
-import POS_VIDEO from "../assets/projects/POSDEMO.mp4";
-import QUIZIO_VIDEO from "../assets/projects/QuizIODEMO.mp4";
-import HEARTCHAIN_VIDEO from "../assets/projects/heartchainDEMO.mp4";
-import ANONYSEUM_VIDEO from "../assets/projects/anonyseumDEMO.mp4";
-import SUPERNOVA_VIDEO from "../assets/projects/supernovaDEMO.mp4";
-import BHAWS_VIDEO from "../assets/projects/bhawsDEMO.mp4";
 import PORTFOLIO_IMG from "../assets/projects/portfolio.png";
 
 import EMOTION_ROOM_PDF from "../assets/pdf/CT 103_Emotion Room - Environment Mood Detection and Smart Response System.pdf";
+import RESUME_PDF from "../assets/pdf/MONCADA, NEIL CHRISTIAN, F..pdf";
 import EMOTION_ROOM_CODE from "../assets/ino/EmotionRoomCODECT3.ino?url";
 
 import CANVA_01 from "../assets/canva/canva01.jpg";
@@ -35,15 +36,17 @@ import CANVA_03 from "../assets/canva/canva03.jpg";
 import CANVA_04 from "../assets/canva/canva04.jpg";
 import CANVA_05 from "../assets/canva/canva05.jpg";
 import CANVA_06 from "../assets/canva/canva06.jpg";
-import CANVA_07 from "../assets/canva/canva07.png";
-import CANVA_08 from "../assets/canva/canva08.png";
+import CANVA_07 from "../assets/canva/canva07.webp";
+import CANVA_08 from "../assets/canva/canva08.webp";
+import CANVA_09 from "../assets/canva/canva09.webp";
+import CANVA_10 from "../assets/canva/canva10.webp";
 
 import PS_01 from "../assets/photoshop/Photo_Manipulation01.jpg";
 import PS_02 from "../assets/photoshop/Photo_Manipulation02.jpg";
 import PS_03 from "../assets/photoshop/Photo_Manipulation03.jpg";
 import PS_04 from "../assets/photoshop/Photo_Manipulation04.jpg";
-import PS_05 from "../assets/photoshop/Photo_Manipulation05.png";
-import PS_06_PORTRAIT from "../assets/photoshop/Photo_Manipulation06_portrait.png";
+import PS_05 from "../assets/photoshop/Photo_Manipulation05.webp";
+import PS_06_PORTRAIT from "../assets/photoshop/Photo_Manipulation06_portrait.webp";
 
 /* ─── CUSTOM ICONS ────────────────────────────────────────── */
 
@@ -211,6 +214,13 @@ const artWorks = [
     },
     { id: 8, type: 'image', src: CANVA_07, title: "Layout Design", tags: ["Canva", "Layout"] },
     { id: 9, type: 'image', src: CANVA_08, title: "Layout Design", tags: ["Canva", "Layout"] },
+    {
+        id: 10,
+        type: 'carousel',
+        images: [CANVA_09, CANVA_10],
+        title: "Layout Design Series",
+        tags: ["Canva", "Layout"]
+    },
 ];
 
 const skills = [
@@ -985,11 +995,9 @@ export default function Index() {
                                     message me thru mail
                                 </a>
                                 <a
-                                    href="mailto:moncadaneilchristian@gmail.com"
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        setShowDevPopup(true);
-                                    }}
+                                    href={RESUME_PDF}
+                                    target="_blank"
+                                    rel="noreferrer"
                                     className="px-8 py-3 border-2 border-lime rounded-full text-theme hover:bg-lime hover:text-black transition-all hover:scale-105 active:scale-95 cursor-pointer"
                                 >
                                     see my credentials
