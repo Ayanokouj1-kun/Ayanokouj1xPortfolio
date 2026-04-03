@@ -1,28 +1,29 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X, Loader2, Download, FileText, Code2, Construction, Rocket, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 // ── Videos served from /public/videos (not bundled by Vite) ──────────────────
-const IOT01              = "/videos/IOT01.mp4";
-const IOT02              = "/videos/IOT02.mp4";
-const IOT03              = "/videos/IOT03.mp4";
-const IOT04              = "/videos/IOT04.mp4";
+const IOT01 = "/videos/IOT01.mp4";
+const IOT02 = "/videos/IOT02.mp4";
+const IOT03 = "/videos/IOT03.mp4";
+const IOT04 = "/videos/IOT04.mp4";
 const EMOTION_ROOM_VIDEO = "/videos/emotionroomDEMO.mp4";
-const BAT_VIDEO          = "/videos/BatSystemDEMO.mp4";
-const DICT_VIDEO         = "/videos/DICTSystemDEMO.mp4";
-const SDA_VIDEO          = "/videos/SDAWebDEMO.mp4";
+const BAT_VIDEO = "/videos/BatSystemDEMO.mp4";
+const DICT_VIDEO = "/videos/DICTSystemDEMO.mp4";
+const SDA_VIDEO = "/videos/SDAWebDEMO.mp4";
+const PYQUIZ_VIDEO = "/videos/PyQUIZGAMEDEMO.mp4";
 const SCHOOL_FIGHTER_VIDEO = "/videos/SchoolFighterDEMO.mp4";
-const BOOKHAVEN_VIDEO    = "/videos/BookHavenDEMO.mp4";
-const MABS_GPT_VIDEO     = "/videos/MabsGPTDEMO.mp4";
-const ANIME_DB_VIDEO     = "/videos/AnimeDBDEMO.mp4";
-const SPOTIFY_DB_VIDEO   = "/videos/SpotifyDBScrapeDEMO.mp4";
-const M2N2_VIDEO         = "/videos/M2N2DEMO.mp4";
-const CRUD_VIDEO         = "/videos/CRUDDEMO.mp4";
-const JKSHOP_VIDEO       = "/videos/JKShopDEMO.mp4";
-const POS_VIDEO          = "/videos/POSDEMO.mp4";
-const QUIZIO_VIDEO       = "/videos/QuizIODEMO.mp4";
-const HEARTCHAIN_VIDEO   = "/videos/heartchainDEMO.mp4";
-const ANONYSEUM_VIDEO    = "/videos/anonyseumDEMO.mp4";
-const SUPERNOVA_VIDEO    = "/videos/supernovaDEMO.mp4";
-const BHAWS_VIDEO        = "/videos/bhawsDEMO.mp4";
+const BOOKHAVEN_VIDEO = "/videos/BookHavenDEMO.mp4";
+const MABS_GPT_VIDEO = "/videos/MabsGPTDEMO.mp4";
+const ANIME_DB_VIDEO = "/videos/AnimeDBDEMO.mp4";
+const SPOTIFY_DB_VIDEO = "/videos/SpotifyDBScrapeDEMO.mp4";
+const M2N2_VIDEO = "/videos/M2N2DEMO.mp4";
+const CRUD_VIDEO = "/videos/CRUDDEMO.mp4";
+const JKSHOP_VIDEO = "/videos/JKShopDEMO.mp4";
+const POS_VIDEO = "/videos/POSDEMO.mp4";
+const QUIZIO_VIDEO = "/videos/QuizIODEMO.mp4";
+const HEARTCHAIN_VIDEO = "/videos/heartchainDEMO.mp4";
+const ANONYSEUM_VIDEO = "/videos/anonyseumDEMO.mp4";
+const SUPERNOVA_VIDEO = "/videos/supernovaDEMO.mp4";
+const BHAWS_VIDEO = "/videos/bhawsDEMO.mp4";
 
 import PORTFOLIO_IMG from "../assets/projects/portfolio.png";
 
@@ -122,6 +123,12 @@ const projects = [
         tags: ["Bootstrap", "HTML", "CSS", "PHP", "MySQL", "Javascript", "Digital Documents"],
         image: "placeholder.svg",
         video: DICT_VIDEO,
+    },
+    {
+        title: "Python Quiz Game (Serverless)",
+        tags: ["Python", "Tkinter", "GUI"],
+        image: "placeholder.svg",
+        video: PYQUIZ_VIDEO,
     },
     {
         title: "Seventh Day Adventist Website (Under Development)",
