@@ -24,6 +24,7 @@ const HEARTCHAIN_VIDEO = "/videos/heartchainDEMO.mp4";
 const ANONYSEUM_VIDEO = "/videos/anonyseumDEMO.mp4";
 const SUPERNOVA_VIDEO = "/videos/supernovaDEMO.mp4";
 const BHAWS_VIDEO = "/videos/bhawsDEMO.mp4";
+const MAPAMURA_VIDEO = "/videos/mapamuraDEMO.mp4";
 
 import PORTFOLIO_IMG from "../assets/projects/portfolio.png";
 
@@ -83,6 +84,13 @@ const projects = [
         title: "Ayanokouj1x - My Personal Portfolio",
         tags: ["Vite", "ReactJS", "Typescript", "HTML", "Tailwind", "JavaScript", "Vercel"],
         image: PORTFOLIO_IMG
+    },
+    {
+        title: "MapaMura - Startup Project",
+        tags: ["Vite", "Typescript", "Tailwind", "HTML", "CSS", "JavaScript", "Supabase", "Vercel", "Mapbox Api"],
+        image: "placeholder.svg",
+        video: MAPAMURA_VIDEO,
+        link: "https://mapamura.vercel.app",
     },
     {
         title: "BHaws Management System",
