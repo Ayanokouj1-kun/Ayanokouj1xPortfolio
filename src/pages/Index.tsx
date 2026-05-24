@@ -24,6 +24,7 @@ const HEARTCHAIN_VIDEO = "/videos/heartchainDEMO.mp4";
 const ANONYSEUM_VIDEO = "/videos/anonyseumDEMO.mp4";
 const SUPERNOVA_VIDEO = "/videos/supernovaDEMO.mp4";
 const BHAWS_VIDEO = "/videos/bhawsDEMO.mp4";
+const SMARTDROP_VIDEO = "/videos/SMARTDROPDEMO.mp4";
 const MAPAMURA_VIDEO = "/videos/mapamuraDEMO.mp4";
 
 import PORTFOLIO_IMG from "../assets/projects/portfolio.png";
@@ -86,11 +87,18 @@ const projects = [
         image: PORTFOLIO_IMG
     },
     {
-        title: "MapaMura - Startup Project",
+        title: "MapaMura - Startup Project (Startup Winner Comsci Week: Hunger Games Edition 2026)",
         tags: ["Vite", "Typescript", "Tailwind", "HTML", "CSS", "JavaScript", "Supabase", "Vercel", "Mapbox Api"],
         image: "placeholder.svg",
         video: MAPAMURA_VIDEO,
         link: "https://mapamura.vercel.app",
+    },
+    {
+        title: "Smartdrop Booking System",
+        tags: ["Vite", "Typescript", "Tailwind", "HTML", "CSS", "JavaScript", "Supabase", "Vercel"],
+        image: "placeholder.svg",
+        video: SMARTDROP_VIDEO,
+        link: "https://smartdrop-sigma.vercel.app",
     },
     {
         title: "BHaws Management System",
