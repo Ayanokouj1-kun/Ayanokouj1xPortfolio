@@ -1,25 +1,31 @@
 # Ayanokouj1x — Developer Portfolio
 
-> Portfolio of Neil Christian Moncada, also known as Ayanokouj1x, a full-stack developer and designer from Aklan, Philippines.
+> Portfolio of Neil Christian Moncada, also known as Ayanokouj1x, a developer and designer from Aklan, Philippines.
 
 ## About
 
-Neil Christian Moncada builds responsive web applications and software systems. His work spans frontend and backend development, databases, blockchain-related systems, Internet of Things projects, and digital design.
+Neil Christian Moncada builds web applications, software systems, mobile applications, and digital experiences. His projects span frontend and backend development, machine learning, databases, blockchain-related systems, Internet of Things projects, and digital design.
 
 ## Tools and technologies used across projects
 
-React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite, Supabase, Vercel, Mapbox API, shadcn/ui, PHP, MySQL, Bootstrap, Python, Tkinter, Gemini AI, Laravel, ESP32, Blynk, MetaMask, ECDSA, smart contracts, Canva, and Adobe Photoshop. These are technologies and tools used across different projects, not a claim that every tool was used in every project or that each represents an expert-level skill.
+React, React Native, Svelte, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite, TanStack Start, TanStack Router, TanStack Query, Radix UI, Recharts, Vitest, Supabase, Mapbox GL JS, Expo, FastAPI, Python, TensorFlow, TensorFlow Lite, Keras, MobileNetV3, OpenCV, scikit-learn, NumPy, Pillow, SQLite, PHP, MySQL, Bootstrap, Tkinter, Solidity, ECDSA, QR Code, ESP32, Blynk IoT, Framer Motion, Canva, Adobe Photoshop, and Vercel.
+
+These tools and technologies are used across different projects. They are not all used in every project and do not imply expert-level proficiency in each.
 
 ## Selected projects
 
-- [MapaMura](https://mapamura.vercel.app/) — startup project recognized as a winner during ComSci Week 2026.
-- [Smartdrop Booking System](https://smartdrop-sigma.vercel.app/) — booking system.
-- [BHaws Management System](https://bhaws.vercel.app/) — web-based management system.
-- [Supernova](https://supernova-murex.vercel.app/) — black-hole simulation.
-- [HeartChain](https://heartchain-gamma.vercel.app/) — virtual love-letter project.
-- [AnonySeum](https://anonyseum.vercel.app/) — anonymous museum project.
-- Blockchain-powered anti-counterfeit product tracking system using ECDSA.
-- DICT E-report System.
+- [MapaMura](https://mapamura.vercel.app/) — location-based platform for finding affordable products and services, with map and price information.
+- [SmartDrop Booking System](https://smartdrop-sigma.vercel.app/) — ride and delivery booking platform with user, driver, and administrator workflows.
+- [BHaws Management System](https://bhaws.vercel.app/) — boarding house management system for tenants, rooms, payments, and occupancy.
+- [Supernova](https://supernova-murex.vercel.app/) — interactive gravity simulation.
+- [HeartChain](https://heartchain-gamma.vercel.app/) — virtual love-letter application.
+- [AnonySeum](https://anonyseum.vercel.app/) — anonymous digital museum for sharing and exploring stories and artifacts.
+- [Candlix — Egg Candling Classification System](https://github.com/Ayanokouj1-kun/EggCandling-Based-Balut-Penoy-and-Baog-Egg-Classification-System-Using-MobileNetV3-Transfer-Learning) — mobile application that classifies duck eggs as Balut, Penoy, or Baog using MobileNetV3 transfer learning.
+- [SFacility](https://github.com/Ayanokouj1-kun/SFacility) — school facility issue reporting, technician assignment, and maintenance status tracking.
+- [BAT](https://github.com/Ayanokouj1-kun/BATSystem) — blockchain-based anti-counterfeit product tracking and verification using ECDSA and QR codes.
+- [DICT E-report System](https://github.com/Ayanokouj1-kun/DICT-Ereport) — PHP and MySQL system for creating, managing, and printing provincial activity reports.
+- [School Fighter](https://github.com/Ayanokouj1-kun/SchoolFighter) — school-themed parody fighting game.
+- [Quiz.io](https://github.com/Ayanokouj1-kun/Quiz.io) — quiz platform with categories and progress tracking.
 - Python Quiz Game, BookHaven online bookshop, MabsGPT personal AI chatbot, Anime Local Database, ecommerce projects, and point-of-sale systems.
 - Internet of Things projects using ESP32 and related hardware.
 
