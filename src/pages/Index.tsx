@@ -102,7 +102,7 @@ const projects = [
     },
     {
         title: "BHaws Management System",
-        tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Mapbox GL JS"],
+        tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
         image: "placeholder.svg",
         video: BHAWS_VIDEO,
         link: "https://bhaws.vercel.app",
