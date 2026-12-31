@@ -8,7 +8,7 @@ Neil Christian Moncada builds web applications, software systems, mobile applica
 
 ## Tools and technologies used across projects
 
-React, React Native, Svelte, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite, TanStack Start, TanStack Router, TanStack Query, Radix UI, Recharts, Vitest, Supabase, Mapbox GL JS, Expo, FastAPI, Python, TensorFlow, TensorFlow Lite, Keras, MobileNetV3, OpenCV, scikit-learn, NumPy, Pillow, SQLite, PHP, MySQL, Bootstrap, Tkinter, Solidity, ECDSA, QR Code, ESP32, Blynk IoT, Framer Motion, Canva, Adobe Photoshop, and Vercel.
+React, React Native, Svelte, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite, Node.js, TanStack Start, TanStack Router, TanStack Query, Radix UI, Recharts, Vitest, Supabase, Mapbox GL JS, Expo, FastAPI, Python, TensorFlow, TensorFlow Lite, Keras, MobileNetV3, OpenCV, scikit-learn, NumPy, Pillow, SQLite, PHP, MySQL, Bootstrap, Tkinter, Solidity, ECDSA, QR Code, ESP32, Blynk IoT, Framer Motion, Canva, Adobe Photoshop, and Vercel.
 
 These tools and technologies are used across different projects. They are not all used in every project and do not imply expert-level proficiency in each.
 
