@@ -531,6 +531,7 @@ const ScrambleText = ({ text, duration = 1500 }: { text: string; duration?: numb
 /* ─── MAIN ──────────────────────────────────────────────────── */
 
 export default function Index() {
+    const [viewerCount, setViewerCount] = useState<number | null>(null);
         const [isDarkMode, setIsDarkMode] = useState(true);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -539,6 +540,24 @@ export default function Index() {
     const [activeImage, setActiveImage] = useState<string | null>(null);
     const [showDevPopup, setShowDevPopup] = useState(false);
     const [phTime, setPhTime] = useState("");
+
+    useEffect(() => {
+        const fetchPageVisits = async () => {
+            try {
+                // This counter records page loads, not unique visitors.
+                const response = await fetch("https://api.counterapi.dev/v1/ayanokouj1x/portfolio/up");
+                if (!response.ok) throw new Error("Visit counter request failed");
+                const data = await response.json();
+                if (typeof data.count !== "number") throw new Error("Visit counter returned an invalid count");
+                setViewerCount(data.count);
+            } catch (error) {
+                console.error("Unable to load the page visit count:", error);
+                setViewerCount(null);
+            }
+        };
+
+        fetchPageVisits();
+    }, []);
 
     useEffect(() => {
         const updateTime = () => {
@@ -1037,9 +1056,11 @@ export default function Index() {
                                     <span className="hidden md:block text-theme/20">|</span>
                                     <p className="text-lime font-mono">{phTime} <span className="text-[10px] opacity-70">PHT</span></p>
                                 </div>
-                                <p className="text-[10px] uppercase tracking-widest font-bold text-muted mt-1">
-                                    Current local time in the Philippines
-                                </p>
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-widest font-bold text-muted mt-1">
+                                    <span>Philippines local time</span>
+                                    <span aria-hidden="true">•</span>
+                                    <span>Page visits: {viewerCount === null ? "Unavailable" : viewerCount.toLocaleString()}</span>
+                                </div>
                             </div>
                             <p>Developed and designed by <span className="text-theme"><span className="text-lime">.</span>ayanokouj1x</span></p>
                         </div>
