@@ -800,7 +800,7 @@ export default function Index() {
                         </div>
                         <div className="mt-12">
                             <p className="text-2xl text-theme">
-                                <span className="font-bold italic">Program :</span> <span className="underline italic">Bachelor of Secondary Education, Major in Social Studies</span>
+                                <span className="font-bold italic">Program :</span> <span className="underline italic">Computer Science</span>
                             </p>
                         </div>
                     </div>
