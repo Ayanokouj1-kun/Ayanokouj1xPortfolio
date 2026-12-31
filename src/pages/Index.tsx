@@ -227,10 +227,10 @@ const projects = [
 ];
 
 const iotProjects = [
-    { id: 0, video: IOT01, title: "IOT System 1", tags: ["IoT", "ESP32"] },
-    { id: 1, video: IOT02, title: "IOT System 2", tags: ["IOT", "Hardware", "ESP32"] },
-    { id: 2, video: IOT03, title: "IOT System 3", tags: ["IoT", "Blynk IoT", "ESP32"] },
-    { id: 3, video: IOT04, title: "IOT System 4", tags: ["IOT", "Hardware", "ESP32"] },
+    { id: 0, video: IOT01, title: "IoT System 1", tags: ["IoT", "ESP32"] },
+    { id: 1, video: IOT02, title: "IoT System 2", tags: ["IoT", "ESP32"] },
+    { id: 2, video: IOT03, title: "IoT System 3", tags: ["IoT", "Blynk IoT", "ESP32"] },
+    { id: 3, video: IOT04, title: "IoT System 4", tags: ["IoT", "ESP32"] },
 ];
 
 const artWorks = [
@@ -880,7 +880,7 @@ export default function Index() {
                         <div className="mt-32">
                             <div className="mb-12">
                                 <h2 className="text-4xl md:text-5xl font-black text-theme">
-                                    IOT<span className="text-lime">.</span>Gallery
+                                    IoT<span className="text-lime">.</span>Gallery
                                 </h2>
                                 <p className="text-muted mt-4 max-w-xl">A small compilation of my Internet of Things projects.</p>
                             </div>
@@ -910,7 +910,7 @@ export default function Index() {
                                     {/* Left: Downloads & Info */}
                                     <div className="flex-1 space-y-8">
                                         <div>
-                                            <span className="text-lime font-bold tracking-widest uppercase text-xs">Notable IOT Project</span>
+                                            <span className="text-lime font-bold tracking-widest uppercase text-xs">Notable IoT Project</span>
                                             <h3 className="text-3xl md:text-4xl font-black text-theme mt-2 mb-4">
                                                 Emotion Room<span className="text-lime">:</span> Smart Response System
                                             </h3>
