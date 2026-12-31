@@ -153,7 +153,7 @@ const projects = [
         video: DICT_VIDEO,
     },
     {
-        title: "Python Quiz Game (Serverless)",
+        title: "Python Quiz Game",
         tags: ["Python", "Tkinter"],
         image: "placeholder.svg",
         video: PYQUIZ_VIDEO,
@@ -227,25 +227,25 @@ const projects = [
 ];
 
 const iotProjects = [
-    { id: 0, video: IOT01, title: "IOT System 1", tags: ["IOT", "Hardware", "ESP32"] },
+    { id: 0, video: IOT01, title: "IOT System 1", tags: ["IoT", "ESP32"] },
     { id: 1, video: IOT02, title: "IOT System 2", tags: ["IOT", "Hardware", "ESP32"] },
-    { id: 2, video: IOT03, title: "IOT System 3", tags: ["IOT", "BLYNK APP", "ESP32"] },
+    { id: 2, video: IOT03, title: "IOT System 3", tags: ["IoT", "Blynk IoT", "ESP32"] },
     { id: 3, video: IOT04, title: "IOT System 4", tags: ["IOT", "Hardware", "ESP32"] },
 ];
 
 const artWorks = [
-    { id: 1, type: 'image', src: PS_01, title: "Photo Manipulation", tags: ["Photoshop", "Editing"] },
+    { id: 1, type: 'image', src: PS_01, title: "Photo Manipulation", tags: ["Adobe Photoshop", "Photo Manipulation"] },
     { id: 2, type: 'image', src: PS_02, title: "Photo Manipulation", tags: ["Photoshop", "Editing"] },
     { id: 3, type: 'image', src: PS_03, title: "Photo Manipulation", tags: ["Photoshop", "Editing"] },
     { id: 4, type: 'image', src: PS_04, title: "Photo Manipulation", tags: ["Photoshop", "Editing"] },
     { id: 5, type: 'image', src: PS_05, title: "Photo Manipulation", tags: ["Photoshop", "Editing"] },
-    { id: 6, type: 'image', src: PS_06_PORTRAIT, title: "Portrait Concept", tags: ["Photoshop", "Portrait"] },
+    { id: 6, type: 'image', src: PS_06_PORTRAIT, title: "Portrait Concept", tags: ["Adobe Photoshop", "Portrait Editing"] },
     {
         id: 7,
         type: 'carousel',
         images: [CANVA_01, CANVA_02, CANVA_03, CANVA_04, CANVA_05, CANVA_06],
         title: "Layout Design Series",
-        tags: ["Canva", "Layout"]
+        tags: ["Canva", "Graphic Design"]
     },
     { id: 8, type: 'image', src: CANVA_07, title: "Layout Design", tags: ["Canva", "Layout"] },
     { id: 9, type: 'image', src: CANVA_08, title: "Layout Design", tags: ["Canva", "Layout"] },
@@ -732,7 +732,7 @@ export default function Index() {
                     <div className="container mx-auto px-4 md:px-6">
                         <div className="max-w-5xl">
                             <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-theme leading-tight">
-                                <span className="block animate-reveal-up">FULL-STACK</span>
+                                <span className="block animate-reveal-up">DEVELOPER</span>
                                 <span className="flex items-center gap-2 sm:gap-4 flex-wrap animate-reveal-up" style={{ animationDelay: '100ms' }}>
                                     <span className="inline-flex items-center justify-center border-2 border-theme rounded-lg px-2 py-1 text-lg sm:text-2xl md:text-3xl">
                                         &lt;/&gt;
@@ -794,13 +794,13 @@ export default function Index() {
                                     <p>Hi<span className="text-lime">,</span> I'm <span className="text-theme italic">Neil Christian Moncada</span>, a developer and designer from <span className="text-theme font-bold">Aklan, Philippines</span>. I build web applications, software projects, and digital experiences using different technologies depending on each project's needs.</p>
                                 </div>
                                 <div className="flex-1">
-                                    <p className="justify">As a versatile full-stack developer, I work across multiple technology stacks to build responsive, modern website applications turning ideas into innovation through the power of the internet bringing the impossible to life through code.</p>
+                                    <p className="justify">I build web and mobile applications, software systems, and machine-learning projects. I choose tools and technologies based on each project’s requirements.</p>
                                 </div>
                             </div>
                         </div>
                         <div className="mt-12">
                             <p className="text-2xl text-theme">
-                                <span className="font-bold italic">Degree :</span> <span className="underline italic">Bachelor of Science in Computer Science</span>
+                                <span className="font-bold italic">Degree :</span> <span className="underline italic">Bachelor of Secondary Education, Major in Social Studies</span>
                             </p>
                         </div>
                     </div>
