@@ -77,8 +77,8 @@ const RobloxIcon = ({ size = 20, className, ...props }: React.SVGProps<SVGSVGEle
 
 /* ─── DATA ─────────────────────────────────────────────────── */
 
-const techStack1 = ["React", "Next.js", "TypeScript", "Rust", "Java", "Python", "Node.js", "TensorFlow"];
-const techStack2 = ["C++", "Flutter", "PostgreSQL", "MongoDB", "Docker", "Supabase", "GraphQL", "FastAPI"];
+const techStack1 = ["React", "TypeScript", "JavaScript", "PHP", "Python", "HTML", "CSS", "Tailwind CSS"];
+const techStack2 = ["Vite", "Supabase", "MySQL", "Bootstrap", "Laravel", "Mapbox API", "ESP32", "Canva"];
 
 const projects = [
     {
@@ -247,10 +247,10 @@ const artWorks = [
 ];
 
 const skills = [
-    "C++", "Java", "JavaScript", "TypeScript", "Go", "Python", "PHP", "Swift", "Dart",
-    "React", "Next.js", "Angular", "Vue.js", "TailwindCSS", "React Native", "Flutter",
-    "Node.js", "Express.js", "FastAPI", "Laravel", "TensorFlow", "PyTorch", "Docker",
-    "MongoDB", "PostgreSQL", "MySQL", "Redis", "GraphQL", "Supabase", "Git", "Web 3.0", "Smart Contracts"
+    "React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Vite",
+    "Supabase", "Vercel", "Mapbox API", "shadcn/ui", "PHP", "MySQL", "Bootstrap",
+    "Python", "Tkinter", "Gemini AI", "Laravel", "ESP32", "Blynk",
+    "MetaMask", "ECDSA", "Smart Contracts", "Canva", "Adobe Photoshop"
 ];
 
 /* ─── COMPONENTS ───────────────────────────────────────────── */
@@ -531,8 +531,7 @@ const ScrambleText = ({ text, duration = 1500 }: { text: string; duration?: numb
 /* ─── MAIN ──────────────────────────────────────────────────── */
 
 export default function Index() {
-    const [viewerCount, setViewerCount] = useState(0);
-    const [isDarkMode, setIsDarkMode] = useState(true);
+        const [isDarkMode, setIsDarkMode] = useState(true);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [badgeDismissed, setBadgeDismissed] = useState(false);
@@ -540,34 +539,6 @@ export default function Index() {
     const [activeImage, setActiveImage] = useState<string | null>(null);
     const [showDevPopup, setShowDevPopup] = useState(false);
     const [phTime, setPhTime] = useState("");
-
-    useEffect(() => {
-        const fetchViews = async () => {
-            try {
-                // Using counterapi.dev - a free, persistent counter API
-                // On mount, we hit the 'up' endpoint to increment the global count
-                const response = await fetch('https://api.counterapi.dev/v1/ayanokouj1x/portfolio/up');
-                const data = await response.json();
-
-                // Add an offset (500) to keep the 'established' look from before
-                const totalViews = (data.count || 0) + 500;
-                setViewerCount(totalViews);
-            } catch (error) {
-                console.error("Failed to fetch view count:", error);
-                // Fallback to simulated logic if API is down
-                setViewerCount(500);
-            }
-        };
-
-        fetchViews();
-
-        // Optional: keep a slight random 'jitter' to make it feel 'live'
-        const liveInterval = setInterval(() => {
-            setViewerCount(prev => prev + (Math.random() > 0.8 ? 1 : 0));
-        }, 10000);
-
-        return () => clearInterval(liveInterval);
-    }, []);
 
     useEffect(() => {
         const updateTime = () => {
@@ -786,7 +757,7 @@ export default function Index() {
                             </div>
                             <div className="flex flex-col md:flex-row gap-8 text-muted text-lg leading-relaxed">
                                 <div className="flex-1">
-                                    <p>Hi<span className="text-lime">,</span> I'm <span className="text-theme italic">Neil Christian Moncada</span>, 23 years old from <span className="text-theme font-bold">Aklan Philippines</span>. A passionate <span className="italic">full-stack developer</span> focused on building <span className="italic">performant, scalable applications</span> across internet, blockchain, and complex systems.</p>
+                                    <p>Hi<span className="text-lime">,</span> I'm <span className="text-theme italic">Neil Christian Moncada</span>, a developer and designer from <span className="text-theme font-bold">Aklan, Philippines</span>. I build web applications, software projects, and digital experiences using different technologies depending on each project's needs.</p>
                                 </div>
                                 <div className="flex-1">
                                     <p className="justify">As a versatile full-stack developer, I work across multiple technology stacks to build responsive, modern website applications turning ideas into innovation through the power of the internet bringing the impossible to life through code.</p>
@@ -804,9 +775,12 @@ export default function Index() {
                 {/* ── SKILLS SECTION ────────────────────────────────── */}
                 <section id="skills" className="bg-theme py-24 transition-colors duration-300 px-6 overflow-hidden" style={{ contain: 'paint' }}>
                     <div className="container mx-auto px-6">
-                        <h2 className="text-5xl md:text-6xl font-black text-theme mb-12">
-                            <span className="text-lime">.</span>Skills
+                        <h2 className="text-5xl md:text-6xl font-black text-theme mb-4">
+                            <span className="text-lime">.</span>Tools &amp; Technologies
                         </h2>
+                        <p className="text-muted text-base md:text-lg mb-12 max-w-3xl">
+                            Technologies and tools used across the projects featured in this portfolio. The list is combined across projects; it does not mean every tool was used in every project or indicate a proficiency rating.
+                        </p>
                         <div className="flex flex-wrap gap-3">
                             {skills.map((skill, i) => (
                                 <span key={skill}
@@ -1063,11 +1037,9 @@ export default function Index() {
                                     <span className="hidden md:block text-theme/20">|</span>
                                     <p className="text-lime font-mono">{phTime} <span className="text-[10px] opacity-70">PHT</span></p>
                                 </div>
-                                <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-lime mt-1">
-                                    <span className="flex h-1.5 w-1.5 rounded-full bg-lime animate-pulse"></span>
-                                    <span>Live Statistics:</span>
-                                    <span className="text-lime ml-1">{viewerCount.toLocaleString()} viewed this portfolio</span>
-                                </div>
+                                <p className="text-[10px] uppercase tracking-widest font-bold text-muted mt-1">
+                                    Current local time in the Philippines
+                                </p>
                             </div>
                             <p>Developed and designed by <span className="text-theme"><span className="text-lime">.</span>ayanokouj1x</span></p>
                         </div>
@@ -1081,11 +1053,11 @@ export default function Index() {
                             <img src="ayanokouj1x.png" alt="ayanokouj1x" className="object-cover w-full h-full" />
                         </div>
                         <div className="text-theme flex-1 min-w-0">
-                            <p className="font-bold text-sm truncate">Ayanokouj1x is available for hire</p>
-                            <p className="text-xs text-muted hidden sm:block">Availability: Within the next few days</p>
+                            <p className="font-bold text-sm truncate">Have a project in mind?</p>
+                            <p className="text-xs text-muted hidden sm:block">Get in touch to discuss a collaboration.</p>
                         </div>
                         <a href="#contact" className="bg-lime text-black px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-semibold hover:opacity-90 transition-all hover:scale-105 flex-shrink-0">
-                            Hire
+                            Contact
                         </a>
                         <button
                             onClick={() => setBadgeDismissed(true)}
