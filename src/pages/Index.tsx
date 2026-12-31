@@ -247,20 +247,20 @@ const artWorks = [
         title: "Layout Design Series",
         tags: ["Canva", "Graphic Design"]
     },
-    { id: 8, type: 'image', src: CANVA_07, title: "Layout Design", tags: ["Canva", "Layout"] },
-    { id: 9, type: 'image', src: CANVA_08, title: "Layout Design", tags: ["Canva", "Layout"] },
+    { id: 8, type: 'image', src: CANVA_07, title: "Layout Design", tags: ["Canva", "Graphic Design"] },
+    { id: 9, type: 'image', src: CANVA_08, title: "Layout Design", tags: ["Canva", "Graphic Design"] },
     {
         id: 10,
         type: 'carousel',
         images: [CANVA_09, CANVA_10],
         title: "Layout Design Series",
-        tags: ["Canva", "Layout"]
+        tags: ["Canva", "Graphic Design"]
     },
 ];
 
 const skills = [
     "React", "React Native", "Svelte", "TypeScript", "JavaScript", "HTML", "CSS",
-    "Tailwind CSS", "Vite", "TanStack Start", "TanStack Router", "TanStack Query",
+    "Tailwind CSS", "Vite", "Node.js", "TanStack Start", "TanStack Router", "TanStack Query",
     "Radix UI", "Recharts", "Vitest", "Supabase", "Mapbox GL JS", "Expo",
     "FastAPI", "Python", "TensorFlow", "TensorFlow Lite", "Keras", "MobileNetV3",
     "OpenCV", "scikit-learn", "NumPy", "Pillow", "SQLite", "PHP", "MySQL",
@@ -800,7 +800,7 @@ export default function Index() {
                         </div>
                         <div className="mt-12">
                             <p className="text-2xl text-theme">
-                                <span className="font-bold italic">Degree :</span> <span className="underline italic">Bachelor of Secondary Education, Major in Social Studies</span>
+                                <span className="font-bold italic">Program :</span> <span className="underline italic">Bachelor of Secondary Education, Major in Social Studies</span>
                             </p>
                         </div>
                     </div>
