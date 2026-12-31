@@ -77,8 +77,8 @@ const RobloxIcon = ({ size = 20, className, ...props }: React.SVGProps<SVGSVGEle
 
 /* ─── DATA ─────────────────────────────────────────────────── */
 
-const techStack1 = ["React", "TypeScript", "JavaScript", "PHP", "Python", "HTML", "CSS", "Tailwind CSS"];
-const techStack2 = ["Vite", "Supabase", "MySQL", "Bootstrap", "Laravel", "Mapbox API", "ESP32", "Canva"];
+const techStack1 = ["React", "React Native", "Svelte", "TypeScript", "JavaScript", "PHP", "Python", "HTML", "CSS"];
+const techStack2 = ["Vite", "TanStack Start", "Tailwind CSS", "Supabase", "Mapbox GL JS", "TensorFlow Lite", "FastAPI", "ESP32"];
 
 const projects = [
     {
@@ -88,61 +88,73 @@ const projects = [
     },
     {
         title: "MapaMura - Startup Project (Startup Winner Comsci Week: Hunger Games Edition 2026)",
-        tags: ["Vite", "TypeScript", "Tailwind CSS", "HTML", "CSS", "JavaScript", "Supabase", "Vercel", "Mapbox API"],
+        tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Mapbox GL JS"],
         image: "placeholder.svg",
         video: MAPAMURA_VIDEO,
         link: "https://mapamura.vercel.app",
     },
     {
         title: "Smartdrop Booking System",
-        tags: ["Vite", "TypeScript", "Tailwind CSS", "HTML", "CSS", "JavaScript", "Supabase", "Vercel"],
+        tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Mapbox GL JS"],
         image: "placeholder.svg",
         video: SMARTDROP_VIDEO,
         link: "https://smartdrop-sigma.vercel.app",
     },
     {
         title: "BHaws Management System",
-        tags: ["Vite", "TypeScript", "Tailwind CSS", "HTML", "CSS", "JavaScript", "Supabase", "Vercel"],
+        tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Mapbox GL JS"],
         image: "placeholder.svg",
         video: BHAWS_VIDEO,
         link: "https://bhaws.vercel.app",
     },
     {
         title: "Supernova - Blackhole Simulation",
-        tags: ["Vite", "HTML", "CSS", "JavaScript", "Supabase", "Vercel"],
+        tags: ["JavaScript", "Vite", "HTML", "CSS", "Canvas API", "dat.GUI"],
         image: "placeholder.svg",
         video: SUPERNOVA_VIDEO,
         link: "https://supernova-murex.vercel.app",
     },
     {
         title: "HeartChain - Virtual LoveLetter",
-        tags: ["Vite", "TypeScript", "React", "shadcn/ui", "Tailwind CSS", "API integration", "Vercel"],
+        tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Framer Motion"],
         image: "placeholder.svg",
         video: HEARTCHAIN_VIDEO,
         link: "https://heartchain-gamma.vercel.app",
     },
     {
         title: "AnonySeum - Anonymous Museum",
-        tags: ["Vite", "TypeScript", "React", "shadcn/ui", "Tailwind CSS", "Supabase", "Vercel"],
+        tags: ["Svelte", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
         image: "placeholder.svg",
         video: ANONYSEUM_VIDEO,
         link: "https://anonyseum.vercel.app/",
     },
     {
+        title: "Candlix - Egg Candling Classification System",
+        tags: ["Expo", "React Native", "TypeScript", "MobileNetV3", "TensorFlow Lite", "FastAPI", "Python", "Supabase"],
+        image: "placeholder.svg",
+        link: "https://github.com/Ayanokouj1-kun/EggCandling-Based-Balut-Penoy-and-Baog-Egg-Classification-System-Using-MobileNetV3-Transfer-Learning",
+    },
+    {
+        title: "SFacility - School Facility Reporting and Maintenance System",
+        tags: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "Radix UI", "Recharts", "Vite"],
+        image: "placeholder.svg",
+        link: "https://github.com/Ayanokouj1-kun/SFacility",
+    },
+    {
         title: `BAT: A Blockchain-Powered Anti-Counterfeit Product Tracking System Using the ECDSA Cryptographic Algorithm`,
-        tags: ["HTML", "CSS", "PHP", "MySQL", "Blockchain Technology", "JavaScript", "Cryptography", "MetaMask", "Smart Contracts"],
+        tags: ["PHP", "MySQL", "Bootstrap", "JavaScript", "Solidity", "ECDSA", "QR Code"],
         image: "placeholder.svg",
         video: BAT_VIDEO,
     },
     {
         title: "Department of Information and Communications Technology (DICT) E-report System",
-        tags: ["Bootstrap", "HTML", "CSS", "PHP", "MySQL", "JavaScript", "Digital Documents"],
+        tags: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
         image: "placeholder.svg",
         video: DICT_VIDEO,
     },
     {
         title: "Python Quiz Game (Serverless)",
-        tags: ["Python", "Tkinter", "GUI"],
+        tags: ["Python", "Tkinter"],
         image: "placeholder.svg",
         video: PYQUIZ_VIDEO,
     },
@@ -154,7 +166,7 @@ const projects = [
     },
     {
         title: "School Fighter - Parody Game",
-        tags: ["HTML", "CSS", "JavaScript", "Gemini AI", "MySQL", "PHP"],
+        tags: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
         image: "placeholder.svg",
         video: SCHOOL_FIGHTER_VIDEO,
     },
@@ -166,49 +178,49 @@ const projects = [
     },
     {
         title: "MabsGPT - Personal AI Chatbot",
-        tags: ["Python", "HTML", "CSS", "API integration"],
+        tags: ["Python"],
         image: "placeholder.svg",
         video: MABS_GPT_VIDEO,
     },
     {
         title: "Anime Local Database",
-        tags: ["Python", "HTML", "CSS", "API integration"],
+        tags: ["Python"],
         image: "placeholder.svg",
         video: ANIME_DB_VIDEO,
     },
     {
         title: "Spotify DB Scrape (Under Development)",
-        tags: ["Python", "HTML", "CSS", "API integration"],
+        tags: ["Python"],
         image: "placeholder.svg",
         video: SPOTIFY_DB_VIDEO,
     },
     {
         title: "M2N2 Ecommerce BikeShop with Payment Integration",
-        tags: ["Bootstrap", "PHP", "HTML", "CSS", "JavaScript", "MySQL", "API integration"],
+        tags: ["PHP", "MySQL", "Bootstrap", "JavaScript", "HTML", "CSS"],
         image: "placeholder.svg",
         video: M2N2_VIDEO,
     },
     {
         title: "CREATE READ UPDATE DELETE (CRUD)",
-        tags: ["PHP", "HTML", "CSS", "JavaScript", "MySQL"],
+        tags: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
         image: "placeholder.svg",
         video: CRUD_VIDEO,
     },
     {
         title: "JKShop Ecommerce Website",
-        tags: ["Bootstrap", "PHP", "HTML", "CSS", "JavaScript", "MySQL", "API integration"],
+        tags: ["PHP", "MySQL", "Bootstrap", "JavaScript", "HTML", "CSS"],
         image: "placeholder.svg",
         video: JKSHOP_VIDEO,
     },
     {
         title: "Point of Sale (POS) System",
-        tags: ["Laravel", "PHP", "HTML", "CSS", "JavaScript", "MySQL"],
+        tags: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
         image: "placeholder.svg",
         video: POS_VIDEO,
     },
     {
         title: "Quiz.IO (Quiz Game)",
-        tags: ["Laravel", "PHP", "HTML", "CSS", "JavaScript", "MySQL"],
+        tags: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
         image: "placeholder.svg",
         video: QUIZIO_VIDEO,
     },
@@ -247,10 +259,13 @@ const artWorks = [
 ];
 
 const skills = [
-    "React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Vite",
-    "Supabase", "Vercel", "Mapbox API", "shadcn/ui", "PHP", "MySQL", "Bootstrap",
-    "Python", "Tkinter", "Gemini AI", "Laravel", "ESP32", "Blynk",
-    "MetaMask", "ECDSA", "Smart Contracts", "Canva", "Adobe Photoshop"
+    "React", "React Native", "Svelte", "TypeScript", "JavaScript", "HTML", "CSS",
+    "Tailwind CSS", "Vite", "TanStack Start", "TanStack Router", "TanStack Query",
+    "Radix UI", "Recharts", "Vitest", "Supabase", "Mapbox GL JS", "Expo",
+    "FastAPI", "Python", "TensorFlow", "TensorFlow Lite", "Keras", "MobileNetV3",
+    "OpenCV", "scikit-learn", "NumPy", "Pillow", "SQLite", "PHP", "MySQL",
+    "Bootstrap", "Tkinter", "Solidity", "ECDSA", "QR Code", "ESP32", "Blynk IoT",
+    "Framer Motion", "Canva", "Adobe Photoshop", "Vercel"
 ];
 
 /* ─── COMPONENTS ───────────────────────────────────────────── */
