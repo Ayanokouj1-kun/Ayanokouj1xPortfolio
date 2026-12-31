@@ -6,9 +6,9 @@
 
 Neil Christian Moncada builds responsive web applications and software systems. His work spans frontend and backend development, databases, blockchain-related systems, Internet of Things projects, and digital design.
 
-## Technologies
+## Tools and technologies used across projects
 
-React, Next.js, TypeScript, JavaScript, Rust, Java, Python, Node.js, TensorFlow, C++, Flutter, PostgreSQL, MongoDB, Docker, Supabase, GraphQL, and FastAPI.
+React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite, Supabase, Vercel, Mapbox API, shadcn/ui, PHP, MySQL, Bootstrap, Python, Tkinter, Gemini AI, Laravel, ESP32, Blynk, MetaMask, ECDSA, smart contracts, Canva, and Adobe Photoshop. These are technologies and tools used across different projects, not a claim that every tool was used in every project or that each represents an expert-level skill.
 
 ## Selected projects
 
