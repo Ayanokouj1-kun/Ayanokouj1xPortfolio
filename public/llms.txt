@@ -1,0 +1,39 @@
+# Ayanokouj1x — Developer Portfolio
+
+> Portfolio of Neil Christian Moncada, also known as Ayanokouj1x, a full-stack developer and designer from Aklan, Philippines.
+
+## About
+
+Neil Christian Moncada builds responsive web applications and software systems. His work spans frontend and backend development, databases, blockchain-related systems, Internet of Things projects, and digital design.
+
+## Technologies
+
+React, Next.js, TypeScript, JavaScript, Rust, Java, Python, Node.js, TensorFlow, C++, Flutter, PostgreSQL, MongoDB, Docker, Supabase, GraphQL, and FastAPI.
+
+## Selected projects
+
+- [MapaMura](https://mapamura.vercel.app/) — startup project recognized as a winner during ComSci Week 2026.
+- [Smartdrop Booking System](https://smartdrop-sigma.vercel.app/) — booking system.
+- [BHaws Management System](https://bhaws.vercel.app/) — web-based management system.
+- [Supernova](https://supernova-murex.vercel.app/) — black-hole simulation.
+- [HeartChain](https://heartchain-gamma.vercel.app/) — virtual love-letter project.
+- [AnonySeum](https://anonyseum.vercel.app/) — anonymous museum project.
+- Blockchain-powered anti-counterfeit product tracking system using ECDSA.
+- DICT E-report System.
+- Python Quiz Game, BookHaven online bookshop, MabsGPT personal AI chatbot, Anime Local Database, ecommerce projects, and point-of-sale systems.
+- Internet of Things projects using ESP32 and related hardware.
+
+## Creative work
+
+Graphic design, Canva layouts, and Adobe Photoshop photo manipulation.
+
+## Links
+
+- Portfolio: https://ayanokouj1x.vercel.app/
+- GitHub profile: https://github.com/Ayanokouj1-kun
+- Portfolio repository: https://github.com/Ayanokouj1-kun/Ayanokouj1xPortfolio
+- Email: mailto:moncadaneilchristian@gmail.com
+
+## Crawling notes
+
+The homepage includes static semantic HTML as a fallback for crawlers that do not execute JavaScript. The full interactive portfolio is rendered by React.
