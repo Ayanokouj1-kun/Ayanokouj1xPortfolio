@@ -320,7 +320,9 @@ const MediaWrapper = ({ type = 'video', src, className, poster, onClick, control
                     disablePictureInPicture
                     onContextMenu={(e) => e.preventDefault()}
                     onLoadedData={() => setIsLoading(false)}
-                    className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-200`}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className={`${className} pointer-events-none select-none ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-200`}
                 />
             ) : (
                 <img
@@ -851,7 +853,6 @@ export default function Index() {
                                             src={project.video || project.image}
                                             poster={project.image}
                                             className="w-full h-auto block group-hover:scale-105 transition-transform duration-500"
-                                            onClick={() => project.video && setActiveVideo(project.video)}
                                         />
                                     </div>
                                     <div className="flex-1">
@@ -868,16 +869,7 @@ export default function Index() {
                                         <a href={project.link} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-theme italic text-xl hover:text-lime transition-all group/link">
                                             View <ExternalLink size={20} className="group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
                                         </a>
-                                    ) : (
-                                        project.video && (
-                                            <button
-                                                onClick={() => setActiveVideo(project.video!)}
-                                                className="flex items-center gap-2 text-theme italic text-xl hover:text-lime transition-all group/link"
-                                            >
-                                                Watch Demo <ExternalLink size={20} className="group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
-                                            </button>
-                                        )
-                                    )}
+                                    ) : null}
                                 </div>
                             ))}
                         </div>
@@ -895,8 +887,7 @@ export default function Index() {
                                 {iotProjects.map((iot) => (
                                     <div
                                         key={iot.id}
-                                        className="group relative aspect-square bg-card rounded-xl overflow-hidden border border-theme/10 cursor-pointer hover:border-lime/50 transition-all duration-500"
-                                        onClick={() => setActiveVideo(iot.video)}
+                                        className="group relative aspect-square bg-card rounded-xl overflow-hidden border border-theme/10 hover:border-lime/50 transition-all duration-500"
                                     >
                                         <MediaWrapper
                                             src={iot.video}
@@ -960,17 +951,11 @@ export default function Index() {
                                     </div>
 
                                     {/* Right: Large Video Preview */}
-                                    <div className="flex-1 w-full lg:w-auto h-auto relative overflow-hidden rounded-2xl bg-black border border-theme/20 shadow-2xl cursor-pointer group"
-                                        onClick={() => setActiveVideo(EMOTION_ROOM_VIDEO)}>
+                                    <div className="flex-1 w-full lg:w-auto h-auto relative overflow-hidden rounded-2xl bg-black border border-theme/20 shadow-2xl group">
                                         <MediaWrapper
                                             src={EMOTION_ROOM_VIDEO}
                                             className="w-full h-auto block opacity-80 group-hover:opacity-100 transition-opacity duration-500"
                                         />
-                                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
-                                            <div className="w-16 h-16 rounded-full bg-lime flex items-center justify-center text-black scale-75 group-hover:scale-100 transition-transform">
-                                                <ExternalLink size={32} />
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
