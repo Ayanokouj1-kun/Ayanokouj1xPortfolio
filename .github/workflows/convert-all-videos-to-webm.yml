@@ -1,0 +1,53 @@
+name: Convert portfolio videos to WebM
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/convert-all-videos-to-webm.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Convert remaining MP4 videos
+        shell: bash
+        run: |
+          shopt -s nullglob
+          converted=0
+          for input in public/videos/*.mp4; do
+            output="${input%.mp4}.webm"
+            if [[ -f "$output" ]]; then
+              echo "Keeping existing $output"
+              continue
+            fi
+            echo "Converting $input -> $output"
+            ffmpeg -y -i "$input" -map 0:v:0 -c:v libvpx-vp9 -crf 34 -b:v 0 -row-mt 1 -an "$output"
+            converted=$((converted + 1))
+          done
+          echo "Converted $converted video(s)."
+
+      - name: Commit WebM files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/videos/*.webm
+          if git diff --cached --quiet; then
+            echo "No new WebM files to commit."
+          else
+            git commit -m "Convert remaining portfolio videos to WebM"
+            git push
+          fi
