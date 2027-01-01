@@ -1,11 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X, Loader2, Download, FileText, Code2, Construction, Rocket, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 // ── Videos served from /public/videos (not bundled by Vite) ──────────────────
-const IOT01 = "/videos/IOT01.webm";
-const IOT02 = "/videos/IOT02.webm";
-const IOT03 = "/videos/IOT03.webm";
-const IOT04 = "/videos/IOT04.webm";
-const EMOTION_ROOM_VIDEO = "/videos/emotionroomDEMO.webm";
 const BAT_VIDEO = "/videos/BatSystemDEMO.webm";
 const DICT_VIDEO = "/videos/DICTSystemDEMO.webm";
 const SDA_VIDEO = "/videos/SDAWebDEMO.webm";
