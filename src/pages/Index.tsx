@@ -754,7 +754,7 @@ export default function Index() {
                     <div className="container mx-auto px-4 md:px-6">
                         <div className="max-w-5xl">
                             <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-theme leading-tight">
-                                <span className="block animate-reveal-up">DEVELOPER</span>
+                                <span className="block animate-reveal-up">FULL STACK</span>
                                 <span className="flex items-center gap-2 sm:gap-4 flex-wrap animate-reveal-up" style={{ animationDelay: '100ms' }}>
                                     <span className="inline-flex items-center justify-center border-2 border-theme rounded-lg px-2 py-1 text-lg sm:text-2xl md:text-3xl">
                                         &lt;/&gt;
@@ -813,7 +813,7 @@ export default function Index() {
                             </div>
                             <div className="flex flex-col md:flex-row gap-8 text-muted text-lg leading-relaxed">
                                 <div className="flex-1">
-                                    <p>Hi<span className="text-lime">,</span> I'm <span className="text-theme italic">Neil Christian Moncada</span>, a developer and designer from <span className="text-theme font-bold">Aklan, Philippines</span>. I build web applications, software projects, and digital experiences using different technologies depending on each project's needs.</p>
+                                    <p>Hi<span className="text-lime">,</span> I'm <span className="text-theme italic">Neil Christian Moncada</span>, a Full Stack Developer and Designer from <span className="text-theme font-bold">Aklan, Philippines</span>. I build web applications, software projects, and digital experiences using different technologies depending on each project's needs.</p>
                                 </div>
                                 <div className="flex-1">
                                     <p className="justify">I build web and mobile applications, software systems, and machine-learning projects. I choose tools and technologies based on each project’s requirements.</p>
