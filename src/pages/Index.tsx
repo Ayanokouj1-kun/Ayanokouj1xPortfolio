@@ -80,149 +80,237 @@ const techStack2 = ["Vite", "TanStack Start", "Tailwind CSS", "Supabase", "Mapbo
 
 const projects = [
     {
-        title: "Ayanokouj1x - My Personal Portfolio",
-        tags: ["Vite", "React", "TypeScript", "HTML", "Tailwind CSS", "JavaScript", "Vercel"],
-        image: PORTFOLIO_IMG
+        title: "Ayanokouj1x — Personal Portfolio",
+        description: "My personal portfolio for presenting selected software projects, technical skills, and the work behind them.",
+        category: "Personal",
+        status: "Portfolio",
+        tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
+        image: PORTFOLIO_IMG, video: null, mediaFit: "cover",
+        live: "https://ayanokouj1x.vercel.app",
+        source: "https://github.com/Ayanokouj1-kun/Ayanokouj1xPortfolio",
+        featured: true,
     },
     {
-        title: "MapaMura - Startup Project (Startup Winner Comsci Week: Hunger Games Edition 2026)",
+        title: "MapaMura",
+        description: "A location-based platform that helps people compare prices, find nearby stores, and discover affordable products and services through community-updated information.",
+        category: "Startup · Web App",
+        status: "Startup winner · 2026",
         tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Mapbox GL JS"],
-        image: "placeholder.svg",
-        video: MAPAMURA_VIDEO,
-        link: "https://mapamura.vercel.app",
+        image: "placeholder.svg", video: MAPAMURA_VIDEO, mediaFit: "cover",
+        live: "https://mapamura.vercel.app",
+        source: "https://github.com/Ayanokouj1-kun/MapaMura",
+        featured: true,
     },
     {
-        title: "Smartdrop Booking System",
+        title: "SmartDrop",
+        description: "A role-based booking platform connecting customers, branch administrators, drivers, and superadmins. Users can set pickup and drop-off points, schedule bookings, view fares, and follow ride or delivery progress.",
+        category: "Booking · Web App",
+        status: "Live demo",
         tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Mapbox GL JS"],
-        image: "placeholder.svg",
-        video: SMARTDROP_VIDEO,
-        link: "https://smartdrop-sigma.vercel.app",
+        image: "placeholder.svg", video: SMARTDROP_VIDEO, mediaFit: "cover",
+        live: "https://smartdrop-sigma.vercel.app",
+        source: "https://github.com/Ayanokouj1-kun/SmartDrop",
+        featured: true,
     },
     {
-        title: "BHaws Management System",
+        title: "BHaws",
+        description: "A full-stack boarding house management system for tenant registration, room management, payment tracking, occupancy monitoring, and reports.",
+        category: "Management System",
+        status: "Live demo",
         tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
-        image: "placeholder.svg",
-        video: BHAWS_VIDEO,
-        link: "https://bhaws.vercel.app",
+        image: "placeholder.svg", video: BHAWS_VIDEO, mediaFit: "cover",
+        live: "https://bhaws.vercel.app",
+        source: "https://github.com/Ayanokouj1-kun/BHaws",
+        featured: true,
     },
     {
-        title: "Supernova - Blackhole Simulation",
-        tags: ["JavaScript", "Vite", "HTML", "CSS", "Canvas API", "dat.GUI"],
-        image: "placeholder.svg",
-        video: SUPERNOVA_VIDEO,
-        link: "https://supernova-murex.vercel.app",
+        title: "Supernova",
+        description: "An interactive, physics-driven space simulation that explores gravity, planetary motion, and supernova-style explosions in a virtual universe.",
+        category: "Simulation · Creative Coding",
+        status: "Interactive experiment",
+        tags: ["JavaScript", "Vite", "Canvas API", "HTML", "CSS"],
+        image: "placeholder.svg", video: SUPERNOVA_VIDEO, mediaFit: "cover",
+        live: "https://supernova-murex.vercel.app",
+        source: "https://github.com/Ayanokouj1-kun/Supernova",
+        featured: false,
     },
     {
-        title: "HeartChain - Virtual LoveLetter",
+        title: "HeartChain",
+        description: "A virtual letter experience for expressing affection through personalized digital love letters.",
+        category: "Web Experience",
+        status: "Live demo",
         tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Framer Motion"],
-        image: "placeholder.svg",
-        video: HEARTCHAIN_VIDEO,
-        link: "https://heartchain-gamma.vercel.app",
+        image: "placeholder.svg", video: HEARTCHAIN_VIDEO, mediaFit: "cover",
+        live: "https://heartchain-gamma.vercel.app",
+        source: "https://github.com/Ayanokouj1-kun/HeartChain",
+        featured: false,
     },
     {
-        title: "AnonySeum - Anonymous Museum",
+        title: "AnonySeum",
+        description: "An interactive digital museum concept where people can anonymously share, explore, and preserve stories, experiences, and historical artifacts.",
+        category: "Community · Web App",
+        status: "Live demo",
         tags: ["Svelte", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
-        image: "placeholder.svg",
-        video: ANONYSEUM_VIDEO,
-        link: "https://anonyseum.vercel.app/",
+        image: "placeholder.svg", video: ANONYSEUM_VIDEO, mediaFit: "cover",
+        live: "https://anonyseum.vercel.app/",
+        source: "https://github.com/Ayanokouj1-kun/AnonySeum",
+        featured: false,
     },
     {
-        title: "Candlix - Egg Candling Classification System",
-        tags: ["Expo", "React Native", "TypeScript", "MobileNetV3", "TensorFlow Lite", "FastAPI", "Python", "Supabase"],
-        image: "placeholder.svg",
-        video: EGG_CANDLING_VIDEO,
-        link: "https://github.com/Ayanokouj1-kun/EggCandling-Based-Balut-Penoy-and-Baog-Egg-Classification-System-Using-MobileNetV3-Transfer-Learning",
+        title: "Candlix",
+        description: "An offline-first egg-candling mobile app that classifies duck eggs as Balut, Penoy, or Baog, and flags invalid images as Unclassified. It runs MobileNetV3Small on-device and stores records and photos locally.",
+        category: "AI · Mobile App",
+        status: "Research project",
+        tags: ["Expo", "React Native", "TypeScript", "MobileNetV3Small", "TensorFlow Lite", "SQLite"],
+        image: "placeholder.svg", video: EGG_CANDLING_VIDEO, mediaFit: "contain",
+        live: null,
+        source: "https://github.com/Ayanokouj1-kun/EggCandling-Based-Balut-Penoy-and-Baog-Egg-Classification-System-Using-MobileNetV3-Transfer-Learning",
+        featured: true,
     },
     {
-        title: "SFacility - School Facility Reporting and Maintenance System",
-        tags: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "Radix UI", "Recharts", "Vite"],
-        image: "placeholder.svg",
-        video: SFACILITY_VIDEO,
-        link: "https://sfacility.vercel.app",
+        title: "SFacility",
+        description: "A campus maintenance demo for reporting facility problems, assigning repair work, and tracking tasks through resolution. Its technician matching ranks personnel using skills, availability, workload, location, and past resolutions.",
+        category: "Campus · Management System",
+        status: "Live demo",
+        tags: ["React 19", "TypeScript", "TanStack Start", "Tailwind CSS v4", "Radix UI", "Recharts"],
+        image: "placeholder.svg", video: SFACILITY_VIDEO, mediaFit: "cover",
+        live: "https://sfacility.vercel.app",
+        source: "https://github.com/Ayanokouj1-kun/SFacility",
+        featured: true,
     },
     {
-        title: `BAT: A Blockchain-Powered Anti-Counterfeit Product Tracking System Using the ECDSA Cryptographic Algorithm`,
-        tags: ["PHP", "MySQL", "Bootstrap", "JavaScript", "Solidity", "ECDSA", "QR Code"],
-        image: "placeholder.svg",
-        video: BAT_VIDEO,
+        title: "BAT — Anti-Counterfeit Tracking",
+        description: "A product tracking and verification system combining blockchain concepts, ECDSA digital signatures, and QR-code authentication to help detect counterfeit products and support supply-chain integrity.",
+        category: "Blockchain · Security",
+        status: "Academic project",
+        tags: ["PHP", "MySQL", "JavaScript", "Solidity", "ECDSA", "QR Code"],
+        image: "placeholder.svg", video: BAT_VIDEO, mediaFit: "cover",
+        live: null,
+        source: "https://github.com/Ayanokouj1-kun/BATSystem",
+        featured: false,
     },
     {
-        title: "Department of Information and Communications Technology (DICT) E-report System",
+        title: "DICT Provincial Activity Report System",
+        description: "A web-based system for creating, managing, and printing provincial activity reports, with authentication, report editing, photo documentation, draft and submission workflows, and printable output.",
+        category: "Government · Web System",
+        status: "Academic project",
         tags: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
-        image: "placeholder.svg",
-        video: DICT_VIDEO,
+        image: "placeholder.svg", video: DICT_VIDEO, mediaFit: "cover",
+        live: null,
+        source: "https://github.com/Ayanokouj1-kun/DICT-Ereport",
+        featured: false,
     },
     {
         title: "Python Quiz Game",
+        description: "A desktop quiz game built with Python and Tkinter.",
+        category: "Desktop App",
+        status: "Project demo",
         tags: ["Python", "Tkinter"],
-        image: "placeholder.svg",
-        video: PYQUIZ_VIDEO,
+        image: "placeholder.svg", video: PYQUIZ_VIDEO, mediaFit: "cover",
+        live: null, source: null, featured: false,
     },
     {
-        title: "Seventh Day Adventist Website (Under Development)",
+        title: "Seventh-day Adventist Website",
+        description: "A website project for a Seventh-day Adventist community. The portfolio currently marks this project as under development.",
+        category: "Website",
+        status: "Under development",
         tags: ["HTML", "CSS"],
-        image: "placeholder.svg",
-        video: SDA_VIDEO,
+        image: "placeholder.svg", video: SDA_VIDEO, mediaFit: "cover",
+        live: null, source: null, featured: false,
     },
     {
-        title: "School Fighter - Parody Game",
+        title: "School Fighter",
+        description: "An educational parody game with school-themed characters, humorous scenarios, and action-focused gameplay.",
+        category: "Game",
+        status: "Project demo",
         tags: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
-        image: "placeholder.svg",
-        video: SCHOOL_FIGHTER_VIDEO,
+        image: "placeholder.svg", video: SCHOOL_FIGHTER_VIDEO, mediaFit: "cover",
+        live: null,
+        source: "https://github.com/Ayanokouj1-kun/SchoolFighter",
+        featured: false,
     },
     {
-        title: "BookHaven - Online Bookshop",
-        tags: ["React", "HTML", "CSS", "JavaScript"],
-        image: "placeholder.svg",
-        video: BOOKHAVEN_VIDEO,
+        title: "BookHaven",
+        description: "An online bookshop project built with React and standard web technologies.",
+        category: "E-commerce · Web App",
+        status: "Project demo",
+        tags: ["React", "JavaScript", "HTML", "CSS"],
+        image: "placeholder.svg", video: BOOKHAVEN_VIDEO, mediaFit: "cover",
+        live: null, source: null, featured: false,
     },
     {
-        title: "MabsGPT - Personal AI Chatbot",
+        title: "MabsGPT",
+        description: "A personal AI chatbot project built with Python.",
+        category: "AI · Python",
+        status: "Project demo",
         tags: ["Python"],
-        image: "placeholder.svg",
-        video: MABS_GPT_VIDEO,
+        image: "placeholder.svg", video: MABS_GPT_VIDEO, mediaFit: "cover",
+        live: null, source: null, featured: false,
     },
     {
         title: "Anime Local Database",
+        description: "A Python project for working with a locally maintained anime database.",
+        category: "Python · Database",
+        status: "Project demo",
         tags: ["Python"],
-        image: "placeholder.svg",
-        video: ANIME_DB_VIDEO,
+        image: "placeholder.svg", video: ANIME_DB_VIDEO, mediaFit: "cover",
+        live: null, source: null, featured: false,
     },
     {
-        title: "Spotify DB Scrape (Under Development)",
+        title: "Spotify DB Scrape",
+        description: "A Python project focused on collecting Spotify-related data. The portfolio currently marks it as under development.",
+        category: "Python · Data",
+        status: "Under development",
         tags: ["Python"],
-        image: "placeholder.svg",
-        video: SPOTIFY_DB_VIDEO,
+        image: "placeholder.svg", video: SPOTIFY_DB_VIDEO, mediaFit: "cover",
+        live: null, source: null, featured: false,
     },
     {
-        title: "M2N2 Ecommerce BikeShop with Payment Integration",
+        title: "M2N2 BikeShop",
+        description: "An e-commerce bike shop project with payment integration.",
+        category: "E-commerce · Web App",
+        status: "Project demo",
         tags: ["PHP", "MySQL", "Bootstrap", "JavaScript", "HTML", "CSS"],
-        image: "placeholder.svg",
-        video: M2N2_VIDEO,
+        image: "placeholder.svg", video: M2N2_VIDEO, mediaFit: "cover",
+        live: null, source: null, featured: false,
     },
     {
-        title: "CREATE READ UPDATE DELETE (CRUD)",
+        title: "CRUD Application",
+        description: "A PHP and MySQL project demonstrating the core create, read, update, and delete operations.",
+        category: "Web App · Database",
+        status: "Project demo",
         tags: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
-        image: "placeholder.svg",
-        video: CRUD_VIDEO,
+        image: "placeholder.svg", video: CRUD_VIDEO, mediaFit: "cover",
+        live: null, source: null, featured: false,
     },
     {
-        title: "JKShop Ecommerce Website",
+        title: "JKShop",
+        description: "An e-commerce website project built with PHP, MySQL, and Bootstrap.",
+        category: "E-commerce · Web App",
+        status: "Project demo",
         tags: ["PHP", "MySQL", "Bootstrap", "JavaScript", "HTML", "CSS"],
-        image: "placeholder.svg",
-        video: JKSHOP_VIDEO,
+        image: "placeholder.svg", video: JKSHOP_VIDEO, mediaFit: "cover",
+        live: null, source: null, featured: false,
     },
     {
-        title: "Point of Sale (POS) System",
+        title: "Point of Sale System",
+        description: "A point-of-sale system project built with PHP, MySQL, and JavaScript.",
+        category: "Business · Web System",
+        status: "Project demo",
         tags: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
-        image: "placeholder.svg",
-        video: POS_VIDEO,
+        image: "placeholder.svg", video: POS_VIDEO, mediaFit: "cover",
+        live: null, source: null, featured: false,
     },
     {
-        title: "Quiz.IO (Quiz Game)",
+        title: "Quiz.IO",
+        description: "A quiz platform with different categories, designed for learners to take quizzes and track their progress.",
+        category: "Education · Web App",
+        status: "Project demo",
         tags: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
-        image: "placeholder.svg",
-        video: QUIZIO_VIDEO,
+        image: "placeholder.svg", video: QUIZIO_VIDEO, mediaFit: "cover",
+        live: null,
+        source: "https://github.com/Ayanokouj1-kun/Quiz.io",
+        featured: false,
     },
 ];
 
@@ -852,41 +940,84 @@ export default function Index() {
                 <Marquee items={techStack2} reverse />
 
                 {/* ── PROJECTS SECTION ──────────────────────────────── */}
-                <section id="projects" className="bg-theme py-24 transition-colors duration-300 px-6 overflow-hidden" style={{ contain: 'paint' }}>
-                    <div className="container mx-auto px-6">
-                        <h2 className="text-5xl md:text-6xl font-black text-theme mb-12">
-                            <span className="text-lime">.</span>Projects
-                        </h2>
-                        <div className="space-y-8">
-                            {projects.map((project, i) => (
-                                <div key={i} className="flex flex-col md:flex-row items-center gap-6 py-8 border-b border-theme group">
-                                    <div className="w-full md:w-80 h-auto flex-shrink-0 bg-card rounded-lg overflow-hidden">
-                                        <MediaWrapper
-                                            type={project.video ? 'video' : 'image'}
-                                            src={project.video || project.image}
-                                            poster={project.image}
-                                            className="w-full h-auto block group-hover:scale-105 transition-transform duration-500"
-                                        />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h3 className="text-2xl font-bold text-theme mb-4">{project.title}</h3>
-                                        <div className="flex flex-wrap gap-2">
-                                            {project.tags.map(tag => (
-                                                <span key={tag} className="px-4 py-1 border border-theme rounded-full text-theme text-xs hover:border-lime transition-colors">
-                                                    {tag}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
-                                    {project.link ? (
-                                        <a href={project.link} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-theme italic text-xl hover:text-lime transition-all group/link">
-                                            View <ExternalLink size={20} className="group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
-                                        </a>
-                                    ) : null}
-                                </div>
-                            ))}
+                <section id="projects" className="bg-theme py-20 md:py-28 transition-colors duration-300 px-4 sm:px-6 overflow-hidden" style={{ contain: 'paint' }}>
+                    <div className="container mx-auto px-0 sm:px-2">
+                        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10 md:mb-14">
+                            <div>
+                                <p className="text-xs md:text-sm uppercase tracking-[0.28em] text-lime font-semibold mb-4">Selected work · 2024—2026</p>
+                                <h2 className="text-5xl sm:text-6xl md:text-7xl font-black text-theme leading-[0.95] tracking-tight">
+                                    <span className="text-lime">.</span>Projects
+                                </h2>
+                            </div>
+                            <p className="max-w-md text-sm md:text-base leading-7 text-muted">
+                                A collection of systems, experiments, and digital experiences — built to solve problems, explore ideas, and keep learning.
+                            </p>
                         </div>
 
+                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-4 md:gap-5">
+                            {projects.map((project, i) => (
+                                <article
+                                    key={project.title}
+                                    className={`group relative flex min-w-0 flex-col overflow-hidden rounded-[26px] md:rounded-[30px] border border-theme/10 bg-card transition-all duration-500 hover:-translate-y-1 hover:border-lime/50 hover:shadow-[0_24px_70px_rgba(0,0,0,0.16)] ${i === 0 ? "xl:col-span-7" : i === 1 ? "xl:col-span-5" : i === 2 ? "xl:col-span-5" : i === 3 ? "xl:col-span-7" : "xl:col-span-4"}`}
+                                >
+                                    <div className={`relative aspect-[16/10] w-full overflow-hidden bg-[#10110f] ${project.mediaFit === "contain" ? "flex items-center justify-center" : ""}`}>
+                                        <MediaWrapper
+                                            type={project.video ? "video" : "image"}
+                                            src={project.video || project.image}
+                                            poster={project.image}
+                                            className={`h-full w-full ${project.mediaFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-[1.035]`}
+                                        />
+                                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-black/20" />
+                                        <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+                                            {project.featured && (
+                                                <span className="rounded-full border border-white/20 bg-black/45 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-md">
+                                                    Selected
+                                                </span>
+                                            )}
+                                            <span className="rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-[10px] font-medium tracking-wide text-white/90 backdrop-blur-md">
+                                                {project.category}
+                                            </span>
+                                        </div>
+                                        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                                            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75">PROJECT {String(i + 1).padStart(2, "0")}</span>
+                                            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75">{project.status}</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex flex-1 flex-col p-5 sm:p-6 md:p-7">
+                                        <div className="mb-3 flex items-start justify-between gap-3">
+                                            <h3 className="text-xl sm:text-2xl md:text-[26px] font-bold leading-tight tracking-tight text-theme">{project.title}</h3>
+                                            <span className="mt-1 shrink-0 text-xs font-mono text-muted/70">{String(i + 1).padStart(2, "0")}</span>
+                                        </div>
+                                        <p className="text-sm leading-6 text-muted md:text-[15px] md:leading-7">{project.description}</p>
+
+                                        <div className="mt-auto pt-6">
+                                            <div className="flex flex-wrap gap-2">
+                                                {project.tags.map(tag => (
+                                                    <span key={tag} className="rounded-full border border-theme/10 bg-theme/40 px-3 py-1.5 text-[10px] sm:text-[11px] font-medium tracking-wide text-muted">
+                                                        {tag}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                            {(project.live || project.source) && (
+                                                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-theme/10 pt-4">
+                                                    {project.live && (
+                                                        <a href={project.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-black transition-transform hover:scale-[1.03]">
+                                                            Live project <ExternalLink size={14} />
+                                                        </a>
+                                                    )}
+                                                    {project.source && (
+                                                        <a href={project.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-theme/15 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-theme transition-colors hover:border-lime hover:text-lime">
+                                                            Source code <Github size={14} />
+                                                        </a>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
                     </div>
                 </section>
 
