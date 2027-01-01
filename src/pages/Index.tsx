@@ -355,7 +355,6 @@ const MediaWrapper = ({ type = 'video', src, className, poster, onClick, control
             {type === 'video' ? (
                 <video
                     ref={videoRef}
-                    src={controls || isInView ? src : undefined}
                     poster={poster}
                     autoPlay={!controls && isInView && !prefersReducedMotion}
                     muted={!controls}
@@ -370,7 +369,14 @@ const MediaWrapper = ({ type = 'video', src, className, poster, onClick, control
                     tabIndex={-1}
                     aria-hidden="true"
                     className={`${className} pointer-events-none select-none ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-200`}
-                />
+                >
+                    {(!controls && !isInView) ? null : (
+                        <>
+                            <source src={src.replace(/\.mp4$/i, ".webm")} type="video/webm" />
+                            <source src={src} type="video/mp4" />
+                        </>
+                    )}
+                </video>
             ) : (
                 <img
                     src={src}
