@@ -1,0 +1,43 @@
+name: Convert remaining portfolio videos to WebM
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/convert-remaining-webm.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Convert the two remaining videos
+        run: |
+          set -euo pipefail
+          cd public/videos
+          for name in AnimeDBDEMO supernovaDEMO; do
+            ffmpeg -y -i "${name}.mp4" -map 0:v:0 -c:v libvpx-vp9 -crf 34 -b:v 0 -row-mt 1 -an "${name}.webm"
+            echo "${name}:"
+            du -h "${name}.mp4" "${name}.webm"
+          done
+
+      - name: Commit WebM files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/videos/AnimeDBDEMO.webm public/videos/supernovaDEMO.webm
+          git commit -m "Add WebM versions of remaining portfolio videos"
+          git push
