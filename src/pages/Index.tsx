@@ -985,7 +985,6 @@ export default function Index() {
                                     <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4 md:p-5">
                                         <div className="mb-2 flex min-w-0 items-start justify-between gap-2">
                                             <h3 className="min-w-0 break-words text-[17px] sm:text-lg md:text-xl font-bold leading-tight tracking-tight text-theme">{project.title}</h3>
-                                            <span className="shrink-0 pt-0.5 text-[10px] font-mono text-muted/65">{String(i + 1).padStart(2, "0")}</span>
                                         </div>
                                         <p className="min-w-0 break-words text-[13px] leading-[1.55] text-muted sm:text-sm sm:leading-6">{project.description}</p>
 
