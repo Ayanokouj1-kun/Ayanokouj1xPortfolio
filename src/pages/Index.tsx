@@ -960,7 +960,7 @@ export default function Index() {
                                 return (
                                 <article
                                     key={project.title}
-                                    className={`group relative flex min-w-0 flex-col self-stretch overflow-hidden rounded-[20px] sm:rounded-[24px] glass-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-lime/45 hover:shadow-[0_16px_45px_rgba(0,0,0,0.14)] ${bentoSpans[i % bentoSpans.length]}`}
+                                    className={`group relative flex min-w-0 flex-col self-stretch overflow-hidden rounded-[20px] sm:rounded-[24px] border border-theme/10 bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-lime/45 hover:shadow-[0_16px_45px_rgba(0,0,0,0.14)] ${bentoSpans[i % bentoSpans.length]}`}
                                 >
                                     <div className={`relative aspect-[16/9] sm:aspect-[16/8] w-full shrink-0 overflow-hidden bg-[#10110f] ${project.mediaFit === "contain" ? "flex items-center justify-center" : ""}`}>
                                         <MediaWrapper
@@ -992,7 +992,7 @@ export default function Index() {
                                         <div className="mt-auto pt-4">
                                             <div className="flex flex-wrap gap-1.5">
                                                 {project.tags.slice(0, 5).map(tag => (
-                                                    <span key={tag} className="max-w-full truncate rounded-full glass-chip px-2.5 py-1 text-[9px] sm:text-[10px] font-medium tracking-wide text-muted">{tag}</span>
+                                                    <span key={tag} className="max-w-full truncate rounded-full border border-theme/10 bg-theme/40 px-2.5 py-1 text-[9px] sm:text-[10px] font-medium tracking-wide text-muted">{tag}</span>
                                                 ))}
                                                 {project.tags.length > 5 && <span className="rounded-full border border-theme/10 bg-theme/40 px-2.5 py-1 text-[9px] sm:text-[10px] font-medium text-muted">+{project.tags.length - 5}</span>}
                                             </div>
@@ -1087,7 +1087,7 @@ export default function Index() {
 
                 {/* ── STICKY HIRE BADGE ────────────────────────────── */}
                 {!badgeDismissed && (
-                    <div className="fixed bottom-4 left-4 right-4 md:left-1/2 md:right-auto md:-translate-x-1/2 md:bottom-8 bg-card rounded-2xl md:rounded-full px-4 py-3 flex items-center gap-3 md:gap-4 shadow-lg z-40 liquid-glass transition-all duration-300 animate-reveal-up">
+                    <div className="fixed bottom-4 left-4 right-4 md:left-1/2 md:right-auto md:-translate-x-1/2 md:bottom-8 bg-card rounded-2xl md:rounded-full px-4 py-3 flex items-center gap-3 md:gap-4 shadow-lg z-40 border border-theme transition-all duration-300 animate-reveal-up">
                         <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
                             <img src="ayanokouj1x.png" alt="ayanokouj1x" className="object-cover w-full h-full" />
                         </div>
