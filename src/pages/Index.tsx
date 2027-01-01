@@ -138,7 +138,7 @@ const projects = [
         tags: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "Radix UI", "Recharts", "Vite"],
         image: "placeholder.svg",
         video: SFACILITY_VIDEO,
-        link: "https://github.com/Ayanokouj1-kun/SFacility",
+        link: "https://sfacility.vercel.app",
     },
     {
         title: `BAT: A Blockchain-Powered Anti-Counterfeit Product Tracking System Using the ECDSA Cryptographic Algorithm`,
