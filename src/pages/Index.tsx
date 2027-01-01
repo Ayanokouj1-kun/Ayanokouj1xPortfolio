@@ -559,12 +559,18 @@ export default function Index() {
     useEffect(() => {
         const fetchPageVisits = async () => {
             try {
-                // This counter records page loads, not unique visitors.
-                const response = await fetch("https://api.counterapi.dev/v1/ayanokouj1x/portfolio/up");
-                if (!response.ok) throw new Error("Visit counter request failed");
-                const data = await response.json();
-                if (typeof data.count !== "number") throw new Error("Visit counter returned an invalid count");
-                setViewerCount(data.count);
+                // CounterAPI's legacy v1 endpoint was retired in August 2026.
+                // This public endpoint increments the portfolio page-view counter.
+                const response = await fetch(
+                    "https://counterapi.com/api/ayanokouj1x.vercel.app/view/portfolio",
+                    { cache: "no-store" }
+                );
+                if (!response.ok) throw new Error(`Visit counter request failed (${response.status})`);
+                const data: { value?: number } = await response.json();
+                if (typeof data.value !== "number" || !Number.isFinite(data.value)) {
+                    throw new Error("Visit counter returned an invalid value");
+                }
+                setViewerCount(data.value);
             } catch (error) {
                 console.error("Unable to load the page visit count:", error);
                 setViewerCount(null);
