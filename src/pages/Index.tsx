@@ -1,31 +1,31 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X, Loader2, Download, FileText, Code2, Construction, Rocket, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 // ── Videos served from /public/videos (not bundled by Vite) ──────────────────
-const IOT01 = "/videos/IOT01.webm
-const IOT02 = "/videos/IOT02.webm
-const IOT03 = "/videos/IOT03.webm
-const IOT04 = "/videos/IOT04.webm
-const EMOTION_ROOM_VIDEO = "/videos/emotionroomDEMO.webm
-const BAT_VIDEO = "/videos/BatSystemDEMO.webm
-const DICT_VIDEO = "/videos/DICTSystemDEMO.webm
-const SDA_VIDEO = "/videos/SDAWebDEMO.webm
-const PYQUIZ_VIDEO = "/videos/PyQUIZGAMEDEMO.webm
-const SCHOOL_FIGHTER_VIDEO = "/videos/SchoolFighterDEMO.webm
-const BOOKHAVEN_VIDEO = "/videos/BookHavenDEMO.webm
-const MABS_GPT_VIDEO = "/videos/MabsGPTDEMO.webm
+const IOT01 = "/videos/IOT01.webm";
+const IOT02 = "/videos/IOT02.webm";
+const IOT03 = "/videos/IOT03.webm";
+const IOT04 = "/videos/IOT04.webm";
+const EMOTION_ROOM_VIDEO = "/videos/emotionroomDEMO.webm";
+const BAT_VIDEO = "/videos/BatSystemDEMO.webm";
+const DICT_VIDEO = "/videos/DICTSystemDEMO.webm";
+const SDA_VIDEO = "/videos/SDAWebDEMO.webm";
+const PYQUIZ_VIDEO = "/videos/PyQUIZGAMEDEMO.webm";
+const SCHOOL_FIGHTER_VIDEO = "/videos/SchoolFighterDEMO.webm";
+const BOOKHAVEN_VIDEO = "/videos/BookHavenDEMO.webm";
+const MABS_GPT_VIDEO = "/videos/MabsGPTDEMO.webm";
 const ANIME_DB_VIDEO = "/videos/AnimeDBDEMO.webm";
-const SPOTIFY_DB_VIDEO = "/videos/SpotifyDBScrapeDEMO.webm
-const M2N2_VIDEO = "/videos/M2N2DEMO.webm
-const CRUD_VIDEO = "/videos/CRUDDEMO.webm
-const JKSHOP_VIDEO = "/videos/JKShopDEMO.webm
-const POS_VIDEO = "/videos/POSDEMO.webm
-const QUIZIO_VIDEO = "/videos/QuizIODEMO.webm
-const HEARTCHAIN_VIDEO = "/videos/heartchainDEMO.webm
-const ANONYSEUM_VIDEO = "/videos/anonyseumDEMO.webm
+const SPOTIFY_DB_VIDEO = "/videos/SpotifyDBScrapeDEMO.webm";
+const M2N2_VIDEO = "/videos/M2N2DEMO.webm";
+const CRUD_VIDEO = "/videos/CRUDDEMO.webm";
+const JKSHOP_VIDEO = "/videos/JKShopDEMO.webm";
+const POS_VIDEO = "/videos/POSDEMO.webm";
+const QUIZIO_VIDEO = "/videos/QuizIODEMO.webm";
+const HEARTCHAIN_VIDEO = "/videos/heartchainDEMO.webm";
+const ANONYSEUM_VIDEO = "/videos/anonyseumDEMO.webm";
 const SUPERNOVA_VIDEO = "/videos/supernovaDEMO.webm";
-const BHAWS_VIDEO = "/videos/bhawsDEMO.webm
-const SMARTDROP_VIDEO = "/videos/SMARTDROPDEMO.webm
-const MAPAMURA_VIDEO = "/videos/mapamuraDEMO.webm
+const BHAWS_VIDEO = "/videos/bhawsDEMO.webm";
+const SMARTDROP_VIDEO = "/videos/SMARTDROPDEMO.webm";
+const MAPAMURA_VIDEO = "/videos/mapamuraDEMO.webm";
 
 
 import PORTFOLIO_IMG from "../assets/projects/portfolio.png";
