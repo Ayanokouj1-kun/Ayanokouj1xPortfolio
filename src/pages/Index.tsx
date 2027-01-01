@@ -1,34 +1,32 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X, Loader2, Download, FileText, Code2, Construction, Rocket, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 // ── Videos served from /public/videos (not bundled by Vite) ──────────────────
-const IOT01 = "/videos/IOT01.mp4";
-const IOT02 = "/videos/IOT02.mp4";
-const IOT03 = "/videos/IOT03.mp4";
-const IOT04 = "/videos/IOT04.mp4";
-const EMOTION_ROOM_VIDEO = "/videos/emotionroomDEMO.mp4";
-const BAT_VIDEO = "/videos/BatSystemDEMO.mp4";
-const DICT_VIDEO = "/videos/DICTSystemDEMO.mp4";
-const SDA_VIDEO = "/videos/SDAWebDEMO.mp4";
-const PYQUIZ_VIDEO = "/videos/PyQUIZGAMEDEMO.mp4";
-const SCHOOL_FIGHTER_VIDEO = "/videos/SchoolFighterDEMO.mp4";
-const BOOKHAVEN_VIDEO = "/videos/BookHavenDEMO.mp4";
-const MABS_GPT_VIDEO = "/videos/MabsGPTDEMO.mp4";
+const IOT01 = "/videos/IOT01.webm
+const IOT02 = "/videos/IOT02.webm
+const IOT03 = "/videos/IOT03.webm
+const IOT04 = "/videos/IOT04.webm
+const EMOTION_ROOM_VIDEO = "/videos/emotionroomDEMO.webm
+const BAT_VIDEO = "/videos/BatSystemDEMO.webm
+const DICT_VIDEO = "/videos/DICTSystemDEMO.webm
+const SDA_VIDEO = "/videos/SDAWebDEMO.webm
+const PYQUIZ_VIDEO = "/videos/PyQUIZGAMEDEMO.webm
+const SCHOOL_FIGHTER_VIDEO = "/videos/SchoolFighterDEMO.webm
+const BOOKHAVEN_VIDEO = "/videos/BookHavenDEMO.webm
+const MABS_GPT_VIDEO = "/videos/MabsGPTDEMO.webm
 const ANIME_DB_VIDEO = "/videos/AnimeDBDEMO.webm";
-const SPOTIFY_DB_VIDEO = "/videos/SpotifyDBScrapeDEMO.mp4";
-const M2N2_VIDEO = "/videos/M2N2DEMO.mp4";
-const CRUD_VIDEO = "/videos/CRUDDEMO.mp4";
-const JKSHOP_VIDEO = "/videos/JKShopDEMO.mp4";
-const POS_VIDEO = "/videos/POSDEMO.mp4";
-const QUIZIO_VIDEO = "/videos/QuizIODEMO.mp4";
-const HEARTCHAIN_VIDEO = "/videos/heartchainDEMO.mp4";
-const ANONYSEUM_VIDEO = "/videos/anonyseumDEMO.mp4";
+const SPOTIFY_DB_VIDEO = "/videos/SpotifyDBScrapeDEMO.webm
+const M2N2_VIDEO = "/videos/M2N2DEMO.webm
+const CRUD_VIDEO = "/videos/CRUDDEMO.webm
+const JKSHOP_VIDEO = "/videos/JKShopDEMO.webm
+const POS_VIDEO = "/videos/POSDEMO.webm
+const QUIZIO_VIDEO = "/videos/QuizIODEMO.webm
+const HEARTCHAIN_VIDEO = "/videos/heartchainDEMO.webm
+const ANONYSEUM_VIDEO = "/videos/anonyseumDEMO.webm
 const SUPERNOVA_VIDEO = "/videos/supernovaDEMO.webm";
-const BHAWS_VIDEO = "/videos/bhawsDEMO.mp4";
-const SMARTDROP_VIDEO = "/videos/SMARTDROPDEMO.mp4";
-const MAPAMURA_VIDEO = "/videos/mapamuraDEMO.mp4";
+const BHAWS_VIDEO = "/videos/bhawsDEMO.webm
+const SMARTDROP_VIDEO = "/videos/SMARTDROPDEMO.webm
+const MAPAMURA_VIDEO = "/videos/mapamuraDEMO.webm
 
-// Only use WebM variants that are smaller than their MP4 originals.
-const WEBM_VIDEO_FILES = new Set(["BatSystemDEMO","BookHavenDEMO","CRUDDEMO","DICTSystemDEMO","IOT01","IOT02","IOT03","IOT04","JKShopDEMO","M2N2DEMO","MabsGPTDEMO","POSDEMO","PyQUIZGAMEDEMO","QuizIODEMO","SDAWebDEMO","SMARTDROPDEMO","SchoolFighterDEMO","SpotifyDBScrapeDEMO","anonyseumDEMO","bhawsDEMO","emotionroomDEMO","heartchainDEMO","mapamuraDEMO"]);
 
 import PORTFOLIO_IMG from "../assets/projects/portfolio.png";
 
@@ -373,14 +371,7 @@ const MediaWrapper = ({ type = 'video', src, className, poster, onClick, control
                     aria-hidden="true"
                     className={`${className} pointer-events-none select-none ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-200`}
                 >
-                    {(!controls && !isInView) ? null : (
-                        <>
-                            {WEBM_VIDEO_FILES.has(src.split("/").pop()?.replace(/\.mp4$/i, "") ?? "") && (
-                                <source src={src.replace(/\.mp4$/i, ".webm")} type="video/webm" />
-                            )}
-                            <source src={src} type="video/mp4" />
-                        </>
-                    )}
+                    {(!controls && !isInView) ? null : <source src={src} type="video/webm" />}
                 </video>
             ) : (
                 <img
