@@ -299,9 +299,54 @@ const MediaWrapper = ({ type = 'video', src, className, poster, onClick, control
     controls?: boolean
 }) => {
     const [isLoading, setIsLoading] = useState(true);
+    const [isInView, setIsInView] = useState(false);
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+    const wrapperRef = useRef<HTMLDivElement>(null);
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    // Defer video requests until the media is near the viewport.
+    useEffect(() => {
+        if (type !== 'video' || controls || !wrapperRef.current) {
+            setIsInView(true);
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => setIsInView(entry.isIntersecting),
+            { rootMargin: '250px 0px', threshold: 0.01 }
+        );
+        observer.observe(wrapperRef.current);
+        return () => observer.disconnect();
+    }, [type, controls]);
+
+    // Respect the visitor's reduced-motion accessibility preference.
+    useEffect(() => {
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+        updatePreference();
+        mediaQuery.addEventListener?.('change', updatePreference);
+        return () => mediaQuery.removeEventListener?.('change', updatePreference);
+    }, []);
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video) return;
+        if (!isInView || prefersReducedMotion) {
+            video.pause();
+        } else if (!controls) {
+            const playPromise = video.play();
+            playPromise?.catch(() => {
+                // Autoplay can be blocked by browser or device settings.
+            });
+        }
+    }, [isInView, prefersReducedMotion, controls]);
 
     return (
-        <div className={`relative h-full w-full overflow-hidden ${onClick ? 'cursor-pointer' : ''}`} onClick={onClick}>
+        <div
+            ref={wrapperRef}
+            className={`relative h-full w-full overflow-hidden ${onClick ? 'cursor-pointer' : ''}`}
+            onClick={onClick}
+        >
             {isLoading && (
                 <div className="absolute inset-0 flex items-center justify-center bg-theme/10 backdrop-blur-[2px] z-[5]">
                     <Loader2 size={24} className="text-lime animate-spin opacity-40" />
@@ -309,12 +354,14 @@ const MediaWrapper = ({ type = 'video', src, className, poster, onClick, control
             )}
             {type === 'video' ? (
                 <video
-                    src={src}
+                    ref={videoRef}
+                    src={controls || isInView ? src : undefined}
                     poster={poster}
-                    autoPlay={!controls}
+                    autoPlay={!controls && isInView && !prefersReducedMotion}
                     muted={!controls}
                     loop
                     playsInline
+                    preload={controls ? 'metadata' : 'none'}
                     controls={controls}
                     controlsList="nodownload"
                     disablePictureInPicture
@@ -328,6 +375,8 @@ const MediaWrapper = ({ type = 'video', src, className, poster, onClick, control
                 <img
                     src={src}
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     onLoad={() => setIsLoading(false)}
                     className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-200`}
                 />
