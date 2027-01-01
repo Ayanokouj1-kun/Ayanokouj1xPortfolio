@@ -90,8 +90,9 @@
     </script>
   </head>
   <body>
-    <div id="root">
-      <!-- Static content gives crawlers a useful page even when JavaScript is unavailable. -->
+    <div id="root"></div>
+
+    <noscript>
       <main>
         <header>
           <h1>Neil Christian Moncada — Developer &amp; Designer</h1>
@@ -136,7 +137,8 @@
         </nav>
         <p>This portfolio is an interactive React application. Enable JavaScript for the complete visual experience, project demos, and galleries.</p>
       </main>
-    </div>
+    </noscript>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
