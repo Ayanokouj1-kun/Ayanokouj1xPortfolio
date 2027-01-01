@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X, Loader2, Download, FileText, Code2, Construction, Rocket, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 // ── Videos served from /public/videos (not bundled by Vite) ──────────────────
+const SFACILITY_VIDEO = "/videos/sfacilityDEMO.webm";
 const BAT_VIDEO = "/videos/BatSystemDEMO.webm";
 const DICT_VIDEO = "/videos/DICTSystemDEMO.webm";
 const SDA_VIDEO = "/videos/SDAWebDEMO.webm";
@@ -134,6 +135,7 @@ const projects = [
         title: "SFacility - School Facility Reporting and Maintenance System",
         tags: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "Radix UI", "Recharts", "Vite"],
         image: "placeholder.svg",
+        video: SFACILITY_VIDEO,
         link: "https://github.com/Ayanokouj1-kun/SFacility",
     },
     {
