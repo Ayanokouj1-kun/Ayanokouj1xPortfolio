@@ -772,11 +772,6 @@ export default function Index() {
                                 </span>
                             </h1>
 
-                            <div className="mt-8 md:mt-12 flex items-center gap-6 flex-wrap animate-reveal-up" style={{ animationDelay: '300ms' }}>
-                                <a href="#contact" className="bg-theme-invert text-theme-invert px-8 py-4 rounded-full font-bold hover:bg-lime hover:text-black transition-all hover:scale-105 active:scale-95 text-sm md:text-base uppercase tracking-widest">
-                                    CONTACT ME
-                                </a>
-                            </div>
                         </div>
                     </div>
                 </section>
