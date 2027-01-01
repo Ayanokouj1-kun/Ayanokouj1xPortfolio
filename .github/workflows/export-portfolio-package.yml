@@ -1,0 +1,28 @@
+name: Export portfolio source package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/export-portfolio-package.yml"
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current portfolio
+        uses: actions/checkout@v4
+      - name: Package project (excluding Git history and dependencies)
+        run: |
+          zip -r portfolio-updated-source.zip . \
+            -x ".git/*" "node_modules/*" "dist/*" ".vercel/*"
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-updated-source
+          path: portfolio-updated-source.zip
+          retention-days: 7
