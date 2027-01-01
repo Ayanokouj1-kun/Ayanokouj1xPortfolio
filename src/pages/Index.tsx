@@ -940,12 +940,12 @@ export default function Index() {
                 <Marquee items={techStack2} reverse />
 
                 {/* ── PROJECTS SECTION ──────────────────────────────── */}
-                <section id="projects" className="bg-theme py-20 md:py-28 transition-colors duration-300 px-4 sm:px-6 overflow-hidden" style={{ contain: 'paint' }}>
-                    <div className="container mx-auto px-0 sm:px-2">
-                        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10 md:mb-14">
+                <section id="projects" className="bg-theme py-14 sm:py-16 md:py-20 transition-colors duration-300 px-3 sm:px-5 lg:px-6 overflow-hidden" style={{ contain: 'paint' }}>
+                    <div className="container mx-auto max-w-[1440px] px-0 sm:px-1">
+                        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-7 sm:mb-9 md:mb-11">
                             <div>
-                                <p className="text-xs md:text-sm uppercase tracking-[0.28em] text-lime font-semibold mb-4">Selected work · 23 projects</p>
-                                <h2 className="text-5xl sm:text-6xl md:text-7xl font-black text-theme leading-[0.95] tracking-tight">
+                                <p className="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-lime font-semibold mb-3">Selected work · 23 projects</p>
+                                <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-theme leading-[0.95] tracking-tight">
                                     <span className="text-lime">.</span>Projects
                                 </h2>
                             </div>
@@ -954,69 +954,59 @@ export default function Index() {
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-4 md:gap-5">
-                            {projects.map((project, i) => (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 auto-rows-auto items-stretch gap-3 sm:gap-4 xl:gap-5">
+                            {projects.map((project, i) => {
+                                const bentoSpans = ["xl:col-span-7", "xl:col-span-5", "xl:col-span-4", "xl:col-span-4", "xl:col-span-4", "xl:col-span-5", "xl:col-span-7", "xl:col-span-6", "xl:col-span-6", "xl:col-span-4", "xl:col-span-8", "xl:col-span-4"];
+                                return (
                                 <article
                                     key={project.title}
-                                    className={`group relative flex min-w-0 flex-col overflow-hidden rounded-[26px] md:rounded-[30px] border border-theme/10 bg-card transition-all duration-500 hover:-translate-y-1 hover:border-lime/50 hover:shadow-[0_24px_70px_rgba(0,0,0,0.16)] ${i === 0 ? "xl:col-span-7" : i === 1 ? "xl:col-span-5" : i === 2 ? "xl:col-span-5" : i === 3 ? "xl:col-span-7" : "xl:col-span-4"}`}
+                                    className={`group relative flex min-w-0 flex-col self-stretch overflow-hidden rounded-[20px] sm:rounded-[24px] border border-theme/10 bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-lime/45 hover:shadow-[0_16px_45px_rgba(0,0,0,0.14)] ${bentoSpans[i % bentoSpans.length]}`}
                                 >
-                                    <div className={`relative aspect-[16/10] w-full overflow-hidden bg-[#10110f] ${project.mediaFit === "contain" ? "flex items-center justify-center" : ""}`}>
+                                    <div className={`relative aspect-[16/9] sm:aspect-[16/8] w-full shrink-0 overflow-hidden bg-[#10110f] ${project.mediaFit === "contain" ? "flex items-center justify-center" : ""}`}>
                                         <MediaWrapper
                                             type={project.video ? "video" : "image"}
                                             src={project.video || project.image}
                                             poster={project.image}
-                                            className={`h-full w-full ${project.mediaFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-[1.035]`}
+                                            className={`h-full w-full ${project.mediaFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-500 group-hover:scale-[1.02]`}
                                         />
-                                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-black/20" />
-                                        <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+                                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-black/15" />
+                                        <div className="absolute left-3 top-3 right-3 flex flex-wrap gap-1.5">
                                             {project.featured && (
-                                                <span className="rounded-full border border-white/20 bg-black/45 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-md">
-                                                    Selected
-                                                </span>
+                                                <span className="rounded-full border border-white/20 bg-black/50 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md">Selected</span>
                                             )}
-                                            <span className="rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-[10px] font-medium tracking-wide text-white/90 backdrop-blur-md">
-                                                {project.category}
-                                            </span>
+                                            <span className="max-w-full truncate rounded-full border border-white/15 bg-black/45 px-2.5 py-1 text-[9px] font-medium tracking-wide text-white/90 backdrop-blur-md">{project.category}</span>
                                         </div>
-                                        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                                            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75">PROJECT {String(i + 1).padStart(2, "0")}</span>
-                                            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75">{project.status}</span>
+                                        <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                                            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/80">PROJECT {String(i + 1).padStart(2, "0")}</span>
+                                            <span className="max-w-[65%] truncate text-right text-[9px] font-semibold uppercase tracking-[0.12em] text-white/80">{project.status}</span>
                                         </div>
                                     </div>
 
-                                    <div className="flex flex-1 flex-col p-5 sm:p-6 md:p-7">
-                                        <div className="mb-3 flex items-start justify-between gap-3">
-                                            <h3 className="text-xl sm:text-2xl md:text-[26px] font-bold leading-tight tracking-tight text-theme">{project.title}</h3>
-                                            <span className="mt-1 shrink-0 text-xs font-mono text-muted/70">{String(i + 1).padStart(2, "0")}</span>
+                                    <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4 md:p-5">
+                                        <div className="mb-2 flex min-w-0 items-start justify-between gap-2">
+                                            <h3 className="min-w-0 break-words text-[17px] sm:text-lg md:text-xl font-bold leading-tight tracking-tight text-theme">{project.title}</h3>
+                                            <span className="shrink-0 pt-0.5 text-[10px] font-mono text-muted/65">{String(i + 1).padStart(2, "0")}</span>
                                         </div>
-                                        <p className="text-sm leading-6 text-muted md:text-[15px] md:leading-7">{project.description}</p>
+                                        <p className="min-w-0 break-words text-[13px] leading-[1.55] text-muted sm:text-sm sm:leading-6">{project.description}</p>
 
-                                        <div className="mt-auto pt-6">
-                                            <div className="flex flex-wrap gap-2">
-                                                {project.tags.map(tag => (
-                                                    <span key={tag} className="rounded-full border border-theme/10 bg-theme/40 px-3 py-1.5 text-[10px] sm:text-[11px] font-medium tracking-wide text-muted">
-                                                        {tag}
-                                                    </span>
+                                        <div className="mt-auto pt-4">
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {project.tags.slice(0, 5).map(tag => (
+                                                    <span key={tag} className="max-w-full truncate rounded-full border border-theme/10 bg-theme/40 px-2.5 py-1 text-[9px] sm:text-[10px] font-medium tracking-wide text-muted">{tag}</span>
                                                 ))}
+                                                {project.tags.length > 5 && <span className="rounded-full border border-theme/10 bg-theme/40 px-2.5 py-1 text-[9px] sm:text-[10px] font-medium text-muted">+{project.tags.length - 5}</span>}
                                             </div>
                                             {(project.live || project.source) && (
-                                                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-theme/10 pt-4">
-                                                    {project.live && (
-                                                        <a href={project.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-black transition-transform hover:scale-[1.03]">
-                                                            Live project <ExternalLink size={14} />
-                                                        </a>
-                                                    )}
-                                                    {project.source && (
-                                                        <a href={project.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-theme/15 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-theme transition-colors hover:border-lime hover:text-lime">
-                                                            Source code <Github size={14} />
-                                                        </a>
-                                                    )}
+                                                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-theme/10 pt-3">
+                                                    {project.live && <a href={project.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-black transition-transform hover:scale-[1.02]">Live project <ExternalLink size={12} /></a>}
+                                                    {project.source && <a href={project.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-theme/15 px-3 py-2 text-[10px] font-semibold uppercase tracking-wide text-theme transition-colors hover:border-lime hover:text-lime">Source code <Github size={12} /></a>}
                                                 </div>
                                             )}
                                         </div>
                                     </div>
                                 </article>
-                            ))}
+                                );
+                            })}
                         </div>
                     </div>
                 </section>
