@@ -76,7 +76,7 @@ const RobloxIcon = ({ size = 20, className, ...props }: React.SVGProps<SVGSVGEle
 /* ─── DATA ─────────────────────────────────────────────────── */
 
 const techStack1 = ["React", "React Native", "Svelte", "TypeScript", "JavaScript", "PHP", "Python", "HTML", "CSS"];
-const techStack2 = ["Vite", "TanStack Start", "Tailwind CSS", "Supabase", "Mapbox GL JS", "TensorFlow Lite", "FastAPI", "ESP32"];
+const techStack2 = ["Vite", "TanStack Start", "Tailwind CSS", "Supabase", "Mapbox GL JS", "TensorFlow Lite", "FastAPI", "ESP32", "Android APK", "iOS IPA"];
 
 const projects = [
     {
@@ -991,10 +991,9 @@ export default function Index() {
 
                                         <div className="mt-auto pt-4">
                                             <div className="flex flex-wrap gap-1.5">
-                                                {project.tags.slice(0, 5).map(tag => (
+                                                {project.tags.map(tag => (
                                                     <span key={tag} className="max-w-full truncate rounded-full border border-theme/10 bg-theme/40 px-2.5 py-1 text-[9px] sm:text-[10px] font-medium tracking-wide text-muted">{tag}</span>
                                                 ))}
-                                                {project.tags.length > 5 && <span className="rounded-full border border-theme/10 bg-theme/40 px-2.5 py-1 text-[9px] sm:text-[10px] font-medium text-muted">+{project.tags.length - 5}</span>}
                                             </div>
                                             {(project.live || project.source) && (
                                                 <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-theme/10 pt-3">
