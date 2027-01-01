@@ -128,7 +128,7 @@ const projects = [
         description: "An interactive, physics-driven space simulation that explores gravity, planetary motion, and supernova-style explosions in a virtual universe.",
         category: "Simulation · Creative Coding",
         status: "Interactive experiment",
-        tags: ["JavaScript", "Vite", "Canvas API", "HTML", "CSS"],
+        tags: ["JavaScript", "Vite", "Canvas API", "dat.GUI", "HTML", "CSS"],
         image: "placeholder.svg", video: SUPERNOVA_VIDEO, mediaFit: "cover",
         live: "https://supernova-murex.vercel.app",
         source: "https://github.com/Ayanokouj1-kun/Supernova",
@@ -158,10 +158,10 @@ const projects = [
     },
     {
         title: "Candlix",
-        description: "An offline-first egg-candling mobile app that classifies duck eggs as Balut, Penoy, or Baog, and flags invalid images as Unclassified. It runs MobileNetV3Small on-device and stores records and photos locally.",
+        description: "An offline-first egg-candling mobile app that classifies duck eggs as Balut, Penoy, or Baog, and flags invalid images as Unclassified. It runs MobileNetV3Small on-device and stores records and photos locally. The repository reports 95.64% accuracy on its 527-image held-out test set.",
         category: "AI · Mobile App",
         status: "Research project",
-        tags: ["Expo", "React Native", "TypeScript", "MobileNetV3Small", "TensorFlow Lite", "SQLite"],
+        tags: ["Expo", "React Native", "TypeScript", "MobileNetV3Small", "TensorFlow Lite", "SQLite", "FastAPI (web testing)"],
         image: "placeholder.svg", video: EGG_CANDLING_VIDEO, mediaFit: "contain",
         live: null,
         source: "https://github.com/Ayanokouj1-kun/EggCandling-Based-Balut-Penoy-and-Baog-Egg-Classification-System-Using-MobileNetV3-Transfer-Learning",
@@ -944,7 +944,7 @@ export default function Index() {
                     <div className="container mx-auto px-0 sm:px-2">
                         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10 md:mb-14">
                             <div>
-                                <p className="text-xs md:text-sm uppercase tracking-[0.28em] text-lime font-semibold mb-4">Selected work · 2024—2026</p>
+                                <p className="text-xs md:text-sm uppercase tracking-[0.28em] text-lime font-semibold mb-4">Selected work · 23 projects</p>
                                 <h2 className="text-5xl sm:text-6xl md:text-7xl font-black text-theme leading-[0.95] tracking-tight">
                                     <span className="text-lime">.</span>Projects
                                 </h2>
