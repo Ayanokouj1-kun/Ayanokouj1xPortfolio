@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Github, Facebook, Moon, Sun, ArrowDown, ArrowUp, ExternalLink, Menu, X, Loader2, Download, FileText, Code2, Construction, Rocket, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 // ── Videos served from /public/videos (not bundled by Vite) ──────────────────
 const SFACILITY_VIDEO = "/videos/sfacilityDEMO.webm";
+const EGG_CANDLING_VIDEO = "/videos/EggCandlingDEMO.webm";
 const BAT_VIDEO = "/videos/BatSystemDEMO.webm";
 const DICT_VIDEO = "/videos/DICTSystemDEMO.webm";
 const SDA_VIDEO = "/videos/SDAWebDEMO.webm";
@@ -129,6 +130,7 @@ const projects = [
         title: "Candlix - Egg Candling Classification System",
         tags: ["Expo", "React Native", "TypeScript", "MobileNetV3", "TensorFlow Lite", "FastAPI", "Python", "Supabase"],
         image: "placeholder.svg",
+        video: EGG_CANDLING_VIDEO,
         link: "https://github.com/Ayanokouj1-kun/EggCandling-Based-Balut-Penoy-and-Baog-Egg-Classification-System-Using-MobileNetV3-Transfer-Learning",
     },
     {
