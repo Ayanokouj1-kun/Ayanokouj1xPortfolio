@@ -27,6 +27,9 @@ const BHAWS_VIDEO = "/videos/bhawsDEMO.mp4";
 const SMARTDROP_VIDEO = "/videos/SMARTDROPDEMO.mp4";
 const MAPAMURA_VIDEO = "/videos/mapamuraDEMO.mp4";
 
+// Only use WebM variants that are smaller than their MP4 originals.
+const WEBM_VIDEO_FILES = new Set(["BatSystemDEMO","BookHavenDEMO","CRUDDEMO","DICTSystemDEMO","IOT01","IOT02","IOT03","IOT04","JKShopDEMO","M2N2DEMO","MabsGPTDEMO","POSDEMO","PyQUIZGAMEDEMO","QuizIODEMO","SDAWebDEMO","SMARTDROPDEMO","SchoolFighterDEMO","SpotifyDBScrapeDEMO","anonyseumDEMO","bhawsDEMO","emotionroomDEMO","heartchainDEMO","mapamuraDEMO"]);
+
 import PORTFOLIO_IMG from "../assets/projects/portfolio.png";
 
 import EMOTION_ROOM_PDF from "../assets/pdf/CT 103_Emotion Room - Environment Mood Detection and Smart Response System.pdf";
@@ -372,7 +375,9 @@ const MediaWrapper = ({ type = 'video', src, className, poster, onClick, control
                 >
                     {(!controls && !isInView) ? null : (
                         <>
-                            <source src={src.replace(/\.mp4$/i, ".webm")} type="video/webm" />
+                            {WEBM_VIDEO_FILES.has(src.split("/").pop()?.replace(/\.mp4$/i, "") ?? "") && (
+                                <source src={src.replace(/\.mp4$/i, ".webm")} type="video/webm" />
+                            )}
                             <source src={src} type="video/mp4" />
                         </>
                     )}
